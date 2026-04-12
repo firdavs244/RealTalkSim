@@ -1,0 +1,112 @@
+API CONTRACTS — RealTalk Simulator
+====================================
+
+---
+GET /health
+Auth: None
+Response 200:
+{
+  "status": "healthy",
+  "app": "RealTalk Simulator",
+  "version": "1.0.0",
+  "environment": "development"
+}
+---
+
+---
+POST /api/v1/auth/register
+Auth: None
+Request:
+{
+  "email": "user@example.com",
+  "password": "secret123",    // min 8, max 128 chars
+  "full_name": "Test User",   // min 2, max 100 chars
+  "preferred_level": "A2"     // one of: "A1", "A2", "B1"
+}
+Response 201:
+{
+  "access_token": "eyJ...",
+  "token_type": "bearer",
+  "user": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "full_name": "Test User",
+    "preferred_level": "A2",
+    "xp": 0,
+    "level": 1,
+    "streak_days": 0,
+    "is_premium": false,
+    "daily_conversations_used": 0,
+    "daily_conversations_limit": 5,
+    "created_at": "2026-04-12T10:00:00"
+  }
+}
+Response 409:
+{
+  "error": true,
+  "error_code": "ALREADY_EXISTS",
+  "detail": "Email already registered",
+  "timestamp": "2026-04-12T10:30:00+00:00",
+  "path": "/api/v1/auth/register"
+}
+Response 422:
+{
+  "error": true,
+  "error_code": "VALIDATION_ERROR",
+  "detail": "Request validation failed",
+  "errors": [{"field": "body -> password", "message": "..."}],
+  "timestamp": "...",
+  "path": "/api/v1/auth/register"
+}
+---
+
+---
+POST /api/v1/auth/login
+Auth: None
+Request:
+{
+  "email": "user@example.com",
+  "password": "secret123"
+}
+Response 200:
+{
+  "access_token": "eyJ...",
+  "token_type": "bearer",
+  "user": { ... same as register ... }
+}
+Response 401:
+{
+  "error": true,
+  "error_code": "UNAUTHORIZED",
+  "detail": "Invalid email or password",
+  "timestamp": "...",
+  "path": "/api/v1/auth/login"
+}
+---
+
+---
+GET /api/v1/auth/me
+Auth: Bearer token (Authorization: Bearer <token>)
+Response 200:
+{
+  "id": "550e8400-...",
+  "email": "user@example.com",
+  "full_name": "Test User",
+  "preferred_level": "A2",
+  "xp": 0,
+  "level": 1,
+  "streak_days": 1,
+  "is_premium": false,
+  "daily_conversations_used": 0,
+  "daily_conversations_limit": 5,
+  "created_at": "2026-04-12T10:00:00"
+}
+Response 401:
+{
+  "error": true,
+  "error_code": "UNAUTHORIZED",
+  "detail": "Not authenticated",
+  "timestamp": "...",
+  "path": "/api/v1/auth/me"
+}
+---

@@ -1,0 +1,114 @@
+FRONTEND COMPONENT INVENTORY
+=============================
+
+UI Components (src/components/ui/):
+  Button.tsx          - Primary/secondary/ghost/danger, 3 sizes, loading state
+  Spinner.tsx         - SVG spinner, sm/md/lg
+  Input.tsx           - Label, error, leftIcon, rightIcon, password toggle
+  Card.tsx            - Hover, padding options, onClick support
+  Badge.tsx           - default/success/warning/danger/outline, sm/md
+  Modal.tsx           - Portal + Framer Motion, ESC close, backdrop click
+  ProgressBar.tsx     - Animated width with Framer Motion
+  Avatar.tsx          - Name-based initials with consistent colors
+  Skeleton.tsx        - Animate-pulse loading placeholder
+  EmptyState.tsx      - Icon + title + description + optional action
+  Tooltip.tsx         - Pure CSS hover tooltip with delay
+  ConfirmDialog.tsx   - Confirmation modal using Modal
+  ErrorBoundary.tsx   - Class component error boundary with reload
+
+Layout Components (src/components/layout/):
+  AuthLayout.tsx      - Left brand panel + right form panel (Outlet)
+  AppLayout.tsx       - Sidebar + Header + content area + mobile nav
+  Sidebar.tsx         - Nav items: Dashboard/Practice/Vocabulary/Mistakes/Leaderboard
+  SidebarItem.tsx     - NavLink with active state, collapsed tooltip
+  Header.tsx          - Page title, streak, XP, avatar dropdown
+  MobileNav.tsx       - Bottom tab nav with 4 items + More sheet
+  PageContainer.tsx   - max-w-7xl wrapper with document title
+
+Auth Components (src/components/auth/):
+  LoginForm.tsx       - Email/password validation, error display
+  RegisterForm.tsx    - 5 fields + password strength indicator
+  LevelSelector.tsx   - A1/A2/B1 buttons with descriptions
+  ProtectedRoute.tsx  - Auth check + loading spinner + redirect to login
+
+Dashboard Components (src/components/dashboard/):
+  WelcomeSection.tsx    - Greeting + streak display
+  StatCard.tsx          - Icon + label + value + subtext
+  StatsGrid.tsx         - 4 stat cards in responsive grid
+  LevelProgressCard.tsx - Level badge + XP progress bar
+  EnvironmentCard.tsx   - Environment with lock for premium
+  EnvironmentPicker.tsx - Grid of environments + difficulty pills
+  MissionItem.tsx       - Individual mission with progress
+  DailyMissionCard.tsx  - Today's missions list
+  ActivityItem.tsx      - Recent conversation item
+  RecentActivity.tsx    - List of recent conversations
+  QuickActions.tsx      - Quick practice + PvP buttons
+
+Vocabulary Components (src/components/vocabulary/):
+  VocabHeader.tsx     - Page header
+  VocabStatsRow.tsx   - Stats badges row
+  WeakWordsAlert.tsx  - Dismissible weak words banner
+  VocabFilters.tsx    - Search input + mastery filter pills
+  MasteryBar.tsx      - Animated mastery bar with color coding
+  WordCard.tsx        - Word details card with mastery/usage
+  WordGrid.tsx        - Responsive grid with loading/empty states
+
+Mistake Components (src/components/mistakes/):
+  PatternAlert.tsx    - Recurring patterns warning banner
+  MistakeItem.tsx     - Original → corrected with badges
+  MistakeGroup.tsx    - Collapsible group by mistake type
+  MistakeJournal.tsx  - Full journal with filters and resolve
+
+Leaderboard Components (src/components/leaderboard/):
+  LeaderboardHeader.tsx - Trophy icon + player count
+  PodiumCard.tsx        - Top 3 podium card with crown
+  TopThreePodium.tsx    - Podium layout (2nd, 1st, 3rd)
+  RankingRow.tsx        - Table row with rank/name/level/XP
+  RankingTable.tsx      - Full ranking table (4th+)
+  UserRankBanner.tsx    - Current user rank highlight
+
+Shared Components (src/components/shared/):
+  XPDisplay.tsx         - Star icon + XP amount
+  LevelBadge.tsx        - Colored level circle
+  DifficultyBadge.tsx   - A1=success, A2=default, B1=warning
+  EnvironmentIcon.tsx   - Maps environment to Lucide icon
+  StreakIndicator.tsx    - 7-day visual streak indicator
+
+Pages (src/pages/):
+  LoginPage.tsx         - Auth layout + login form
+  RegisterPage.tsx      - Auth layout + register form
+  DashboardPage.tsx     - Stats + environments + missions + activity + badges + streak
+  VocabularyPage.tsx    - Filters + word grid with store integration
+  MistakesPage.tsx      - Mistake journal wrapper
+  LeaderboardPage.tsx   - Podium + ranking table
+  GamePage.tsx          - Placeholder for Day 2
+  NotFoundPage.tsx      - 404 page
+  PvPBattlePage.tsx     - PvP battle lobby + matchmaking + real-time battle
+  PvPHistoryPage.tsx    - Battle history list
+
+PvP Components (src/components/pvp/):
+  PvPScoreboard.tsx     - Two-player scoreboard with roles and turn tracker
+  PvPChatInput.tsx      - Textarea with send/forfeit, 10-char minimum
+  PvPChatLog.tsx        - Message bubbles with per-turn score badges
+  PvPMatchmaking.tsx    - Animated searching state with cancel
+  PvPResultScreen.tsx   - Victory/defeat/draw display
+  PvPLobby.tsx          - Environment/difficulty picker + join queue
+  PvPHistoryList.tsx    - Battle history with win/loss indicators
+
+Onboarding Components (src/components/onboarding/):
+  OnboardingWizard.tsx  - 3-step wizard: welcome, level, goals
+
+Gamification Components (src/components/gamification/):
+  BadgeGrid.tsx         - Badge display grid with earned/locked states
+  StreakHeatmap.tsx      - 28-day activity heatmap
+  LevelUpOverlay.tsx    - Animated celebration with Framer Motion
+  MissionTracker.tsx    - Enhanced daily missions with progress bar
+
+Premium Components (src/components/premium/):
+  LimitReachedModal.tsx   - Per-resource limit modal with upgrade CTA
+  PremiumBanner.tsx       - Inline upgrade prompt (full + compact)
+  PremiumBenefitsModal.tsx - Feature showcase modal with 6 benefits
+  UpgradeButton.tsx       - Gradient button with crown icon
+  UsageCounter.tsx        - Usage bar with near-limit/at-limit coloring
+
+TOTAL: 63 components + 10 pages = 73 React components

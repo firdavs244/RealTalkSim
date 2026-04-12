@@ -1,0 +1,96 @@
+---
+[2026-04-12 10:00] PROJECT INITIALIZED
+What was done: Created project directory structure
+Files created: All directories and __init__.py files
+Next step: Phase 2 — Dependencies and Docker
+---
+
+---
+[2026-04-12 10:15] PHASE 1 COMPLETE — SCAFFOLDING
+What was done: Created all project files, requirements, Docker configs
+Files created: requirements.txt, requirements-dev.txt, Dockerfile, docker-compose.yml, docker-compose.test.yml, .env.example, .env.test, pytest.ini, .gitignore, README.md, all __init__.py files
+Tests written: 0
+Decisions made: Project uses layered architecture (API → Service → Repository → Model)
+Next step: Phase 2 — Core infrastructure modules
+---
+
+---
+[2026-04-12 10:30] PHASE 2 COMPLETE — CORE INFRASTRUCTURE
+What was done: Implemented config, constants, logging, exceptions, exception handlers, security (JWT + bcrypt), DB session, base model
+Files created: config.py, constants.py, logging_config.py, exceptions.py, exception_handlers.py, security.py, session.py, base.py
+Tests written: 14 passed, 0 failed (5 config + 9 security)
+Decisions made: String(36) for UUIDs (SQLite compat), bcrypt 4.1.3 for passlib compat, lru_cache singleton for Settings
+Issues encountered: bcrypt 5.0 incompatible with passlib — downgraded to 4.1.3
+---
+
+---
+[2026-04-12 11:00] PHASE 3 COMPLETE — DATABASE MODELS
+What was done: Created all 10 database models with relationships, constraints, and indexes
+Files created: user.py, scenario.py, conversation.py, vocabulary.py, mistake.py, mission.py, pvp.py, leaderboard.py, models/__init__.py
+Tests written: 14 (carried from Phase 2)
+Decisions made: String(36) for all UUIDs and FKs, DateTime without timezone for SQLite, JSON columns for flexible data
+Issues encountered: Missing ForeignKey on user_vocabularies.user_id — fixed
+---
+
+---
+[2026-04-12 11:30] PHASE 4 COMPLETE — REPOSITORIES
+What was done: Implemented BaseRepository with generic CRUD, UserRepository with domain-specific methods
+Files created: repositories/base.py, repositories/user_repo.py
+Tests written: 24 passed (14 core + 10 repository)
+Decisions made: flush() not commit() in repositories — session handles transaction boundary
+---
+
+---
+[2026-04-12 11:45] PHASE 5 COMPLETE — SCHEMAS
+What was done: Created common response schemas and auth request/response schemas
+Files created: schemas/common.py, schemas/auth.py
+Tests written: 24 (no new tests for schemas — validated via API tests)
+---
+
+---
+[2026-04-12 12:00] PHASE 6 COMPLETE — SERVICES
+What was done: Implemented XPService (pure computation) and AuthService (registration, login, streak, counters)
+Files created: services/xp_service.py, services/auth_service.py
+Tests written: 62 passed (24 XP service + 14 auth service + 14 core + 10 repo)
+Decisions made: Same error message for wrong email/password (security), streak resets on 2+ day gap
+---
+
+---
+[2026-04-12 12:30] PHASE 7 COMPLETE — API LAYER
+What was done: Created deps.py, auth endpoints, v1 router, main app, init_db
+Files created: api/deps.py, api/v1/auth.py, api/v1/router.py, main.py, db/init_db.py
+Tests written: 78 passed (16 API + 24 XP + 14 auth service + 14 core + 10 repo)
+---
+
+---
+[2026-04-12 13:00] DAY 1 COMPLETE
+Total files created: 50+
+Total tests written: 78
+Tests passing: 78/78
+Coverage: 88%
+
+What was built:
+- Docker Compose (PostgreSQL + Redis + Backend)
+- FastAPI project with layered architecture (API → Service → Repository → Model)
+- 10 database models with relationships, constraints, indexes
+- Alembic setup for migrations
+- BaseRepository + UserRepository with 11 methods
+- AuthService with registration, login, streak logic, daily counter reset
+- XPService with scoring formulas, level calculation, mood changes
+- Auth endpoints (register, login, me) + health check
+- Full test suite: 78 tests across 7 test modules
+- conftest.py with SQLite in-memory fixtures
+
+What's ready for Day 2:
+- All remaining repositories (Scenario, Conversation, Vocabulary, etc.)
+- AI service (OpenAI integration)
+- All remaining API endpoints (scenarios, conversations, vocabulary, PvP)
+- Seed data for scenarios and missions
+- Alembic migration generation
+
+Known limitations:
+- [MINOR] No rate limiting yet — add in Sprint 4
+- [NOTE] Using aiosqlite for tests — slight dialect differences from PostgreSQL
+- [NOTE] bcrypt 4.1.3 pinned due to passlib compatibility
+- [NOTE] init_db.py not tested directly (0% coverage) — exercised via conftest fixtures
+---

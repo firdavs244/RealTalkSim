@@ -1,0 +1,165 @@
+DATABASE SCHEMA — RealTalk Simulator
+======================================
+
+All tables use TimestampMixin: id (String(36), UUID4 PK), created_at, updated_at.
+
+---
+TABLE: users
+  email           String(255)   UNIQUE, NOT NULL, indexed
+  hashed_password String(255)   NOT NULL
+  full_name       String(100)   NOT NULL
+  preferred_level String(2)     NOT NULL, default "A2"
+  xp              Integer       NOT NULL, default 0
+  level           Integer       NOT NULL, default 1
+  streak_days     Integer       NOT NULL, default 0
+  last_active_date Date         NULLABLE
+  is_premium      Boolean       NOT NULL, default False
+  premium_expires_at DateTime   NULLABLE
+  daily_conversations_used Integer NOT NULL, default 0
+  daily_vocabulary_lookups   Integer NOT NULL, default 0
+  daily_hint_uses            Integer NOT NULL, default 0
+  is_active       Boolean       NOT NULL, default True
+  Relationships: vocabularies, mistakes, conversation_sessions
+---
+
+---
+TABLE: scenarios
+  title            String(200)  NOT NULL
+  description      Text         NOT NULL
+  environment      String(50)   NOT NULL (cafe, airport, hotel, etc.)
+  difficulty_level String(2)    NOT NULL (A1, A2, B1, B2, C1)
+  npc_name         String(100)  NOT NULL
+  npc_role         String(100)  NOT NULL
+  npc_personality  Text         NOT NULL
+  situation_setup  Text         NOT NULL
+  required_words   JSON         NULLABLE
+  hint_level1      Text         NULLABLE (mild)
+  hint_level2      Text         NULLABLE (medium)
+  hint_level3      Text         NULLABLE (direct)
+  hint_uzbek       Text         NULLABLE (Uzbek translation)
+  success_outcome  Text         NULLABLE
+  fail_outcome     Text         NULLABLE
+  partial_outcome  Text         NULLABLE
+  xp_reward        Integer      NOT NULL, default 50
+  is_active        Boolean      NOT NULL, default True
+  Indexes: ix_scenarios_environment, ix_scenarios_difficulty_level
+---
+
+---
+TABLE: conversation_sessions
+  user_id          String(36)  FK -> users.id, NOT NULL
+  scenario_id      String(36)  FK -> scenarios.id, NULLABLE
+  status           String(20)  NOT NULL, default "active"
+  npc_mood         String(20)  NOT NULL, default "neutral"
+  grammar_score    Float       NULLABLE
+  vocabulary_score Float       NULLABLE
+  fluency_score    Float       NULLABLE
+  overall_score    Float       NULLABLE
+  total_turns      Integer     NOT NULL, default 0
+  xp_earned        Integer     NOT NULL, default 0
+  completed_at     DateTime    NULLABLE
+  Indexes: ix_conversation_sessions_user_id, ix_conversation_sessions_status
+---
+
+---
+TABLE: conversation_turns
+  session_id       String(36)  FK -> conversation_sessions.id, NOT NULL
+  turn_number      Integer     NOT NULL
+  npc_message      Text        NOT NULL
+  user_response    Text        NULLABLE
+  response_time_seconds Float  NULLABLE
+  hints_used       Integer     NOT NULL, default 0
+  ai_feedback      JSON        NULLABLE
+  grammar_notes    Text        NULLABLE
+  words_used       JSON        NULLABLE
+  words_missed     JSON        NULLABLE
+  combo_count      Integer     NOT NULL, default 0
+  UniqueConstraint: (session_id, turn_number)
+---
+
+---
+TABLE: user_vocabularies
+  user_id          String(36)  FK -> users.id, NOT NULL
+  word             String(100) NOT NULL
+  translation      String(200) NULLABLE
+  context_sentence Text        NULLABLE
+  mastery_level    Integer     NOT NULL, default 0 (0-100)
+  times_correct    Integer     NOT NULL, default 0
+  times_incorrect  Integer     NOT NULL, default 0
+  last_reviewed    DateTime    NULLABLE
+  usage_count      Integer     NOT NULL, default 0
+  UniqueConstraint: (user_id, word)
+  Index: ix_user_vocabularies_user_id
+---
+
+---
+TABLE: mistake_logs
+  user_id          String(36)  FK -> users.id, NOT NULL
+  mistake_type     String(50)  NOT NULL (grammar, vocabulary, pronunciation, etc.)
+  original_text    Text        NOT NULL
+  corrected_text   Text        NOT NULL
+  explanation      Text        NULLABLE
+  explanation_uz   Text        NULLABLE (Uzbek explanation)
+  occurrence_count Integer     NOT NULL, default 1
+  is_resolved      Boolean     NOT NULL, default False
+  Index: ix_mistake_logs_user_id_mistake_type (user_id, mistake_type)
+---
+
+---
+TABLE: daily_missions
+  title            String(200) NOT NULL
+  description      Text        NOT NULL
+  mission_type     String(50)  NOT NULL
+  target_count     Integer     NOT NULL, default 1
+  target_words     JSON        NULLABLE
+  active_date      Date        NOT NULL
+  xp_reward        Integer     NOT NULL, default 25
+  is_active        Boolean     NOT NULL, default True
+  Index: ix_daily_missions_active_date
+---
+
+---
+TABLE: user_missions
+  user_id          String(36)  FK -> users.id, NOT NULL
+  mission_id       String(36)  FK -> daily_missions.id, NOT NULL
+  progress         Integer     NOT NULL, default 0
+  is_completed     Boolean     NOT NULL, default False
+  completed_at     DateTime    NULLABLE
+  UniqueConstraint: (user_id, mission_id)
+---
+
+---
+TABLE: pvp_battles
+  player1_id       String(36)  FK -> users.id, NOT NULL
+  player2_id       String(36)  FK -> users.id, NOT NULL
+  player1_role     String(100) NULLABLE
+  player2_role     String(100) NULLABLE
+  player1_score    Float       NULLABLE
+  player2_score    Float       NULLABLE
+  winner_id        String(36)  FK -> users.id, NULLABLE
+  status           String(20)  NOT NULL, default "waiting"
+  conversation_log JSON        NULLABLE
+  Index: ix_pvp_battles_status
+---
+
+---
+TABLE: leaderboard_snapshots
+  user_id          String(36)  FK -> users.id, NOT NULL
+  month            Integer     NOT NULL
+  year             Integer     NOT NULL
+  monthly_xp       Integer     NOT NULL, default 0
+  rank             Integer     NULLABLE
+  prize_type       String(50)  NULLABLE
+  prize_claimed    Boolean     NOT NULL, default False
+  UniqueConstraint: (user_id, month, year)
+  Index: ix_leaderboard_snapshots_year_month (year, month)
+---
+
+RELATIONSHIPS SUMMARY:
+  User -> UserVocabulary (one-to-many, back_populates)
+  User -> MistakeLog (one-to-many, back_populates)
+  User -> ConversationSession (one-to-many, back_populates)
+  ConversationSession -> ConversationTurn (one-to-many, cascade all/delete-orphan)
+  ConversationSession -> Scenario (many-to-one)
+  User -> UserMission (one-to-many via user_missions)
+  DailyMission -> UserMission (one-to-many via user_missions)

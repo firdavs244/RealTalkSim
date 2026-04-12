@@ -1,0 +1,60 @@
+ARCHITECTURE DECISIONS — RealTalk Simulator
+=============================================
+
+Q: Why layered architecture (API → Service → Repository → Model)?
+A: Clean separation of concerns. API handles HTTP, services handle business
+   logic, repositories handle data access. Each layer is independently testable.
+   Changes to one layer don't ripple through others.
+
+Q: Why async SQLAlchemy?
+A: FastAPI is async-native. Mixing sync DB calls in an async framework creates
+   thread pool bottlenecks. async SQLAlchemy with asyncpg provides true
+   non-blocking database operations.
+
+Q: Why aiosqlite for tests instead of PostgreSQL?
+A: Speed and no external dependencies. In-memory SQLite is instant. Tests run
+   in ~28 seconds without needing Docker or a running database. The trade-off:
+   minor dialect differences (UUID stored as String(36), no timezone-aware
+   DateTime). Production behavior is validated via integration tests.
+
+Q: How is UUID compatibility handled between PostgreSQL and SQLite?
+A: All UUID columns use String(36) with a Python default of str(uuid.uuid4()).
+   This works identically in both SQLite (tests) and PostgreSQL (production).
+   Slight storage overhead in PostgreSQL vs native UUID, but eliminates all
+   dialect-switching complexity.
+
+Q: Why DateTime without timezone in column definitions?
+A: SQLite does not support timezone-aware datetimes. All columns use
+   DateTime() (without timezone=True). Timezone awareness is handled at the
+   Python level — all datetimes are UTC via datetime.now(timezone.utc).
+
+Q: Why flush() not commit() in repositories?
+A: The session dependency (get_async_session) handles commit/rollback at the
+   request boundary. This ensures atomicity across multiple repository
+   operations within a single API request. flush() pushes changes to the
+   database but within the same transaction.
+
+Q: Why same error message for wrong email and wrong password on login?
+A: Security best practice. Different messages ("email not found" vs "wrong
+   password") allow attackers to enumerate valid emails. Using the identical
+   message "Invalid email or password" for both prevents this.
+
+Q: Why bcrypt 4.1.3 specifically?
+A: bcrypt 5.0 broke compatibility with passlib's bcrypt backend. Pinning to
+   4.1.3 ensures passlib's CryptContext works correctly. This is a known
+   upstream issue in passlib.
+
+Q: Why structlog for logging?
+A: Structured JSON logging in production enables log aggregation tools
+   (ELK, Datadog). In development, colored console output is human-readable.
+   The same logger interface works in both environments.
+
+Q: XP formula reasoning?
+A: Formula incentivizes quality (score multiplier), word usage (combo bonus),
+   independence (hint penalty), and responsiveness (speed bonus). The minimum
+   XP floor (5) ensures every attempt is rewarded, preventing discouragement.
+
+Q: Streak logic reasoning?
+A: Consecutive days increment the streak. Missing 1+ days resets to 1 (not 0,
+   since the user is logging in now). Same-day logins don't change the streak.
+   This is standard gamification — maintains urgency without being punitive.

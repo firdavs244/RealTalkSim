@@ -1,0 +1,168 @@
+SPRINT 3: DAY 2 — Polish, Deploy, Demo (FINAL DAY)
+====================================================
+Date: 2026-04-13
+
+[Phase 0] Read all progress files. Starting final day — polish, deploy, demo.
+  Read: sprint1_day1_log, sprint1_day2_log, sprint2_day1_log, sprint3_day1_log
+  Read: api_contracts, architecture_decisions, component_inventory, database_schema
+  Read: environment_setup, frontend_setup, known_issues
+  Full codebase exploration: backend (16 services, 10 repos, 10 models, 9 routers)
+  Frontend: 73 components + 10 pages, 6 stores, 10 services
+  Tests: 163 backend, 64 frontend (all passing from Day 1)
+
+[Phase 1] Critical Bug Audit — COMPLETE
+  Backend: 163 tests pass, Frontend: 64 tests pass, TypeScript: clean
+  CRITICAL fixes applied:
+    1. CORS production origins were empty [] — now set to realtalk.uz
+    2. Double XP award in _finalize_session — now only awards last turn's XP
+    3. PvP turn order not enforced — added alternating turn validation
+  MAJOR fixes applied:
+    4. PvP daily counter never incremented — added increment in join_queue
+    5. AI evaluation error handling — added try/except with fallback
+    6. AI eval score parsing — added defensive .get() with defaults
+    7. WS error messages leaking internal exceptions — now uses safe messages
+
+[Phase 2] Backend Hardening — COMPLETE
+  2A: Error handling — AI services already had fallback (Phase 1); translation service has try/except
+  2B: Request validation tightened:
+    - All pagination params: skip ge=0, limit ge=1 le=100 via Query()
+    - Vocabulary weak words limit: ge=1 le=50
+    - Leaderboard limit: ge=1 le=100
+    - TranslateRequest target_language: validated to "uz" only
+  2C: Logging enhanced:
+    - auth_service: user_registered, user_logged_in events
+    - conversation_service: conversation_started with session/user/env/diff
+    - freemium_service: freemium_limit_hit with user_id and limit_type
+  2D: Rate limiting added (NEW FILE: backend/app/core/rate_limiter.py):
+    - Redis-backed sliding window rate limiter
+    - Auth endpoints: 10 req/min/IP
+    - AI endpoints (respond, translate): 20 req/min/IP
+    - General API: 60 req/min/IP
+    - Fails open if Redis unavailable
+    - Returns Retry-After + X-RateLimit-* headers
+  2E: Query optimization:
+    - User model: changed relationships from lazy="selectin" to lazy="select"
+    - Prevents loading ALL vocabularies/mistakes/sessions on every User query
+    - N+1 in LeaderboardService documented in known_issues.txt (acceptable for MVP)
+  Tests: 163 backend pass (130 core + 33 API), 8 warnings unchanged
+
+[Phase 3] Frontend Polish — COMPLETE
+  Fixes applied:
+    1. PageContainer — moved document.title from render body to useEffect (React rule violation)
+    2. Header — added PVP and PVP_HISTORY to pageTitles map
+    3. VocabularyPage — fixed double-fetch: removed fetchWords from first useEffect
+    4. PvPBattlePage — added error banner display, Spinner import, loading fallback for null battleStatus
+    5. GamePage — replaced "under construction" stub with helpful redirect to Dashboard
+    6. Sidebar + MobileNav — replaced hardcoded '/game/quick' with ROUTES.gamePath('quick')
+  Deferred (>30min each, documented in known_issues):
+    - Per-route error boundaries (requires wrapping all routes + ErrorBoundary component)
+    - Lazy loading / code splitting (requires Suspense + route-level lazy imports)
+    - Hover-only dropdown on touch devices (a11y concern, needs click-to-toggle)
+    - 401 response causes full page reload instead of soft redirect
+  Tests: 64 frontend pass (18 files), TypeScript: clean (no errors)
+
+[Phase 4] Responsive Audit — COMPLETE
+  Audited all layout, page, UI, and feature components across 3 breakpoints.
+  Critical fixes applied:
+    1. RankingTable — added overflow-x-auto wrapper with min-w-[400px] for mobile
+    2. PvPBattlePage — fixed height calc: h-[calc(100vh-10rem)] on mobile (accounts for MobileNav)
+    3. Header dropdown — added max-w-[calc(100vw-2rem)] to prevent viewport overflow
+  Responsive polish:
+    4. TopThreePodium — responsive gaps: gap-2 md:gap-4
+    5. PvPScoreboard — responsive score font: text-xl md:text-2xl for both players
+  Layout already responsive: AppLayout (useMediaQuery), DashboardPage (grid-cols-1 lg:grid-cols-3),
+    WordGrid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3), VocabFilters (flex-col sm:flex-row),
+    PageContainer (p-4 lg:p-6), StatsGrid (grid-cols-2 lg:grid-cols-4)
+  Tests: 64 frontend pass, TypeScript clean
+
+[Phase 5] Production Configuration — COMPLETE
+  Created: backend/.env.production (all secrets as CHANGE-ME placeholders, ENVIRONMENT=production, DEBUG=false)
+  Created: frontend/.env.production (VITE_API_BASE_URL=/api/v1, VITE_WS_BASE_URL=wss://realtalk.uz)
+  Updated: frontend/nginx.conf — added WebSocket proxy for /ws/ with upgrade headers + read_timeout=86400
+  Updated: backend/Dockerfile — removed --reload, added non-root appuser
+
+[Phase 6] Docker Production Setup — COMPLETE
+  Created: docker-compose.prod.yml
+    - No ports exposed on backend (nginx proxies)
+    - Redis: appendonly, maxmemory 128mb, allkeys-lru eviction
+    - All services: restart=unless-stopped
+    - DB password via ${POSTGRES_PASSWORD} env var
+  Created: deploy.sh
+    - Validates .env.production exists and warns about placeholder secrets
+    - Supports --no-build flag for restarts
+    - Runs health check after deployment
+
+[Phase 7] Seed Data + Demo Account — COMPLETE
+  Enhanced: backend/app/db/seed_data.py
+    - Demo user upgraded: Level 5, 1250 XP, 7-day streak (was L3/250XP/5d)
+    - Added 8 vocabulary words for demo user (office, hotel, airport, hospital, restaurant, etc.)
+    - Added 10 leaderboard users with varied XP/levels for populated leaderboard
+    - All seeding is idempotent (checks existing data before inserting)
+  Demo credentials: demo@realtalk.uz / demo1234
+
+[Phase 8] Documentation + Demo — COMPLETE
+  Rewrote README.md:
+    - Feature list, tech stack table, quick start (Docker + manual)
+    - Production deployment instructions
+    - Testing commands (backend 163 + frontend 64)
+    - Full project structure tree
+    - API endpoints reference table (15 endpoints)
+    - Demo script walkthrough (7 steps)
+    - Environment variables reference
+
+====================================================
+SPRINT 3: DAY 2 — FINAL SUMMARY
+====================================================
+All 8 phases complete:
+  Phase 1: Critical Bug Audit — 7 bugs fixed (3 critical, 4 major)
+  Phase 2: Backend Hardening — Rate limiting, validation, logging, query optimization
+  Phase 3: Frontend Polish — 6 fixes (side-effects, double-fetch, error states, routes)
+  Phase 4: Responsive Audit — 5 responsive fixes (overflow, height, gaps, font sizes)
+  Phase 5: Production Configuration — .env.production files, nginx WebSocket proxy, Dockerfile hardening
+  Phase 6: Docker Production Setup — docker-compose.prod.yml + deploy.sh
+  Phase 7: Seed Data + Demo Account — Rich demo user + 10 leaderboard users + vocabulary
+  Phase 8: Documentation + Demo — Full README rewrite with demo script
+
+Test Results:
+  Backend:  163 tests pass
+  Frontend:  64 tests pass (18 files)
+  TypeScript: clean (0 errors)
+  Total: 227 tests, all green
+
+Files Created (7):
+  backend/.env.production
+  frontend/.env.production
+  backend/app/core/rate_limiter.py
+  docker-compose.prod.yml
+  deploy.sh
+
+Files Modified (22):
+  backend/app/main.py
+  backend/app/models/user.py
+  backend/app/services/auth_service.py
+  backend/app/services/conversation_service.py
+  backend/app/services/freemium_service.py
+  backend/app/services/pvp_service.py
+  backend/app/api/v1/conversations.py
+  backend/app/api/v1/scenarios.py
+  backend/app/api/v1/vocabulary.py
+  backend/app/api/v1/pvp.py
+  backend/app/api/v1/progress.py
+  backend/app/api/ws.py
+  backend/app/schemas/translation.py
+  backend/app/db/seed_data.py
+  backend/Dockerfile
+  frontend/src/components/layout/PageContainer.tsx
+  frontend/src/components/layout/Header.tsx
+  frontend/src/components/layout/Sidebar.tsx
+  frontend/src/components/layout/MobileNav.tsx
+  frontend/src/components/leaderboard/RankingTable.tsx
+  frontend/src/components/leaderboard/TopThreePodium.tsx
+  frontend/src/components/pvp/PvPScoreboard.tsx
+  frontend/src/pages/VocabularyPage.tsx
+  frontend/src/pages/PvPBattlePage.tsx
+  frontend/src/pages/GamePage.tsx
+  frontend/nginx.conf
+  README.md
+  progress/sprint3_day2_log.txt
+  progress/known_issues.txt

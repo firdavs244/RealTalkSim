@@ -1,0 +1,64 @@
+KNOWN ISSUES — RealTalk Simulator
+===================================
+
+[MINOR] No rate limiting implemented yet
+  - Auth endpoints (register/login) have no rate limiting
+  - Will address in Day 2+ when middleware layer is added
+  - UPDATE (Sprint 3 Day 2): Rate limiting middleware added (Redis-backed)
+
+[NOTE] aiosqlite dialect differences from PostgreSQL
+  - Tests use aiosqlite (SQLite); production uses asyncpg (PostgreSQL)
+  - UUID stored as String(36) for cross-dialect compatibility
+  - DateTime uses DateTime() without timezone=True for SQLite compat
+  - JSON columns use SQLAlchemy JSON type (works on both)
+  - func.lower() used for case-insensitive email lookup
+
+[NOTE] bcrypt pinned to 4.1.3
+  - passlib 1.7.4 is incompatible with bcrypt >= 5.0
+  - bcrypt 4.1.3 is the last compatible version
+  - Will migrate to bcrypt directly or wait for passlib update
+
+[NOTE] init_db.py has 0% test coverage
+  - Contains create_first_superuser() placeholder
+  - Will be tested when superuser seeding is implemented
+
+[NOTE] schemas/common.py has 0% test coverage
+  - Contains PaginatedResponse and ErrorResponse base schemas
+  - Will gain coverage when pagination endpoints are added
+
+[NOTE] No Alembic migration generated yet
+  - alembic.ini and env.py are configured
+  - First migration should be generated after PostgreSQL is running:
+    alembic revision --autogenerate -m "initial tables"
+    alembic upgrade head
+
+[NOTE] CORS allows all origins in development
+  - main.py sets allow_origins=["*"] when ENVIRONMENT != "production"
+  - Must configure specific origins before deployment
+
+[NOTE] All dependencies installed globally (no venv)
+  - User's system Python 3.13.3 used directly
+  - Recommend creating a virtual environment for isolation
+
+[MINOR] LeaderboardService N+1 query
+  - get_leaderboard() fetches each user individually in a loop
+  - Should batch-fetch users with an IN query for performance
+  - Acceptable for MVP with small user counts (<100 leaderboard entries)
+
+[MINOR] PvP matchmaking race condition
+  - Two players could match the same waiting battle simultaneously
+  - Would require SELECT ... FOR UPDATE or Redis-based locking
+  - Low risk with current user counts, would need fix at scale
+
+[MINOR] PvP has no timeout handling
+  - If a player abandons without forfeiting, battle stays active forever
+  - Would need a background job/scheduler to auto-forfeit stale battles
+
+[MINOR] Daily counters only reset on login
+  - If a user stays logged in past midnight, counters aren't reset
+  - Would need middleware or check at resource access time
+
+[MINOR] Freemium TOCTOU race condition
+  - check_limit() and increment_counter() are not atomic
+  - Could allow 1 extra usage in a race condition
+  - Acceptable for MVP, would need DB-level atomic check at scale

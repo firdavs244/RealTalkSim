@@ -1,0 +1,104 @@
+SPRINT 2 — DAY 1 LOG
+=====================
+Date: 2026-04-13
+
+GOAL: Build complete frontend foundation — auth, dashboard, vocabulary,
+leaderboard, mistakes, API integration, design system. Everything except
+Phaser.js game and conversation UI.
+
+STATUS: ✅ COMPLETE
+
+BUILD OUTPUT:
+  dist/index.html         0.76 KB (gzip: 0.42 KB)
+  dist/assets/index.css  27.95 KB (gzip: 5.57 KB)
+  dist/assets/index.js  479.13 KB (gzip: 155.38 KB)
+
+TESTS: 31 passed / 0 failed (8 test files)
+  - auth.store: 6 tests (init, login, register, logout, clearError)
+  - vocabulary.store: 9 tests (fetch, filter, search, mastery selectors)
+  - Button: 4 tests (render, loading, variants, disabled)
+  - Badge: 3 tests (render, success, danger variants)
+  - Avatar: 3 tests (initials, single word, multi-word)
+  - EmptyState: 2 tests (render, action button)
+  - StatCard: 1 test (label + value render)
+  - WordCard: 3 tests (word, translation, mastery, usage)
+
+TIMELINE:
+---------
+
+[Phase 1] Project Setup — ✅ COMPLETE
+  - Vite 5 + React 18 + TypeScript 5.6 (strict mode)
+  - Tailwind CSS 3.4 (Inter font, custom indigo theme, animations)
+  - Zustand 4, Axios 1.7, Framer Motion 11, Lucide React
+  - Vitest 2.1 + RTL 16 + MSW 2 test stack
+  - Path aliases (@/ → src/), proxy (/api → localhost:8000)
+  - 451 npm packages installed
+
+[Phase 2] Types + Constants + API Client — ✅ COMPLETE
+  - 9 type files (auth, scenario, conversation, vocabulary, mistake, progress, mission, pvp, api)
+  - 4 constant files (routes, api endpoints, levels/XP, environments)
+  - Axios client with JWT interceptor + 401 redirect
+  - 8 service modules (auth, scenario, conversation, vocabulary, mistake, progress, mission, translation)
+  - 4 utility modules (cn, storage, formatters, validators)
+
+[Phase 3] Zustand Stores — ✅ COMPLETE
+  - auth.store (initialize/login/register/logout, selectors)
+  - game.store (GamePhase state machine, conversation flow)
+  - vocabulary.store (words/stats/filters, selectFilteredWords)
+  - progress.store (stats/leaderboard/missions)
+  - ui.store (sidebar/modal/mobile state)
+  - 2 hooks (useAuth, useMediaQuery)
+
+[Phase 4] UI Component Library — ✅ COMPLETE (13 components)
+  Button, Spinner, Input, Card, Badge, Modal, ProgressBar,
+  Avatar, Skeleton, EmptyState, Tooltip, ConfirmDialog, ErrorBoundary
+
+[Phase 5] Layout System — ✅ COMPLETE
+  AuthLayout, AppLayout, Sidebar, SidebarItem, Header,
+  MobileNav, PageContainer, ProtectedRoute
+
+[Phase 6] Auth Pages — ✅ COMPLETE
+  LoginForm, RegisterForm, LevelSelector
+  LoginPage, RegisterPage
+
+[Phase 7] Dashboard — ✅ COMPLETE (11 components)
+  WelcomeSection, StatCard, StatsGrid, LevelProgressCard,
+  EnvironmentCard, EnvironmentPicker, MissionItem, DailyMissionCard,
+  ActivityItem, RecentActivity, QuickActions, DashboardPage
+
+[Phase 8] Vocabulary — ✅ COMPLETE (7 components)
+  VocabHeader, VocabStatsRow, WeakWordsAlert, VocabFilters,
+  MasteryBar, WordCard, WordGrid, VocabularyPage
+
+[Phase 9] Mistakes — ✅ COMPLETE (4 components)
+  PatternAlert, MistakeItem, MistakeGroup, MistakeJournal, MistakesPage
+
+[Phase 10] Leaderboard — ✅ COMPLETE (6 components)
+  LeaderboardHeader, PodiumCard, TopThreePodium, RankingRow,
+  RankingTable, UserRankBanner, LeaderboardPage
+
+[Phase 11] Shared Components — ✅ COMPLETE (5 components)
+  XPDisplay, LevelBadge, DifficultyBadge, EnvironmentIcon, StreakIndicator
+
+[Phase 12] Pages + Routing — ✅ COMPLETE
+  LoginPage, RegisterPage, DashboardPage, VocabularyPage,
+  MistakesPage, LeaderboardPage, GamePage (placeholder), NotFoundPage
+  routes/index.tsx with AuthLayout + ProtectedRoute + AppLayout
+  App.tsx with RouterProvider, Toaster, ErrorBoundary, auth init
+
+[Phase 13] Docker — ✅ COMPLETE
+  Dockerfile (multi-stage: Node 20 build → nginx:alpine serve)
+  nginx.conf (gzip, asset caching, /api proxy, SPA fallback, security headers)
+  docker-compose.yml updated with frontend service on port 3000
+
+[Phase 14] Tests — ✅ COMPLETE
+  MSW handlers (auth, progress, vocabulary, missions, mistakes)
+  Mock data (user, stats, words, missions, mistakes, leaderboard)
+  Store tests: auth.store (6), vocabulary.store (9)
+  Component tests: Button (4), Badge (3), Avatar (3), EmptyState (2),
+                   StatCard (1), WordCard (3)
+
+TOTAL FILES CREATED: ~75 frontend files
+TOTAL COMPONENTS: 46
+TOTAL STORE TESTS: 15
+TOTAL COMPONENT TESTS: 16
