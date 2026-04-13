@@ -8,6 +8,8 @@ from datetime import date, datetime, timezone
 
 from app.core.logging_config import get_logger
 from app.db.session import async_session_factory
+from app.models.career import CareerRank
+from app.models.roulette import RoulettePrize
 from app.models.scenario import Scenario
 from app.models.vocabulary import UserVocabulary
 from app.models.mission import DailyMission
@@ -16,6 +18,109 @@ from app.repositories.scenario_repo import ScenarioRepository
 from app.repositories.user_repo import UserRepository
 
 logger = get_logger(__name__)
+
+_SEED_CAREER_RANKS: list[dict[str, object]] = [
+    {
+        "name": "Intern",
+        "level_order": 1,
+        "required_conversations": 0,
+        "min_score_threshold": 50,
+        "required_cefr": "A1",
+        "unlocked_environments": ["office"],
+        "unlocked_scenario_types": ["introduction", "simple_task"],
+        "badge_icon": "📎",
+        "is_premium_required": False,
+    },
+    {
+        "name": "Junior Employee",
+        "level_order": 2,
+        "required_conversations": 5,
+        "min_score_threshold": 55,
+        "required_cefr": "A2",
+        "unlocked_environments": ["office", "airport"],
+        "unlocked_scenario_types": ["introduction", "simple_task", "report_update"],
+        "badge_icon": "📝",
+        "is_premium_required": False,
+    },
+    {
+        "name": "Employee",
+        "level_order": 3,
+        "required_conversations": 15,
+        "min_score_threshold": 60,
+        "required_cefr": "B1",
+        "unlocked_environments": ["office", "airport"],
+        "unlocked_scenario_types": ["introduction", "simple_task", "report_update", "giving_opinion"],
+        "badge_icon": "📋",
+        "is_premium_required": False,
+    },
+    {
+        "name": "Senior Employee",
+        "level_order": 4,
+        "required_conversations": 30,
+        "min_score_threshold": 65,
+        "required_cefr": "B1+",
+        "unlocked_environments": ["office", "airport"],
+        "unlocked_scenario_types": ["introduction", "simple_task", "report_update", "giving_opinion", "problem_solving"],
+        "badge_icon": "📊",
+        "is_premium_required": False,
+    },
+    {
+        "name": "Team Lead",
+        "level_order": 5,
+        "required_conversations": 50,
+        "min_score_threshold": 70,
+        "required_cefr": "B2",
+        "unlocked_environments": ["office", "airport"],
+        "unlocked_scenario_types": ["introduction", "simple_task", "report_update", "giving_opinion", "problem_solving", "team_meeting", "feedback_giving"],
+        "badge_icon": "👥",
+        "is_premium_required": False,
+    },
+    {
+        "name": "Manager",
+        "level_order": 6,
+        "required_conversations": 80,
+        "min_score_threshold": 75,
+        "required_cefr": "B2+",
+        "unlocked_environments": ["office", "airport"],
+        "unlocked_scenario_types": ["introduction", "simple_task", "report_update", "giving_opinion", "problem_solving", "team_meeting", "feedback_giving", "conflict_resolution", "client_call"],
+        "badge_icon": "💼",
+        "is_premium_required": False,
+    },
+    {
+        "name": "Director",
+        "level_order": 7,
+        "required_conversations": 120,
+        "min_score_threshold": 80,
+        "required_cefr": "C1",
+        "unlocked_environments": ["office", "airport"],
+        "unlocked_scenario_types": ["introduction", "simple_task", "report_update", "giving_opinion", "problem_solving", "team_meeting", "feedback_giving", "conflict_resolution", "client_call", "board_presentation", "strategy_discussion"],
+        "badge_icon": "🏛️",
+        "is_premium_required": True,
+    },
+    {
+        "name": "CEO",
+        "level_order": 8,
+        "required_conversations": 170,
+        "min_score_threshold": 85,
+        "required_cefr": "C1+",
+        "unlocked_environments": ["office", "airport"],
+        "unlocked_scenario_types": ["introduction", "simple_task", "report_update", "giving_opinion", "problem_solving", "team_meeting", "feedback_giving", "conflict_resolution", "client_call", "board_presentation", "strategy_discussion", "press_interview", "investor_pitch"],
+        "badge_icon": "👑",
+        "is_premium_required": True,
+    },
+]
+
+_SEED_ROULETTE_PRIZES: list[dict[str, object]] = [
+    {"name": "+50 XP", "prize_type": "xp", "value": 50, "probability_free": 0.30, "probability_premium": 0.20, "rarity": "common", "description_uz": "50 ta qo'shimcha XP", "icon": "⭐"},
+    {"name": "+100 XP", "prize_type": "xp", "value": 100, "probability_free": 0.20, "probability_premium": 0.20, "rarity": "common", "description_uz": "100 ta qo'shimcha XP", "icon": "🌟"},
+    {"name": "+200 XP", "prize_type": "xp", "value": 200, "probability_free": 0.10, "probability_premium": 0.15, "rarity": "uncommon", "description_uz": "200 ta qo'shimcha XP", "icon": "💫"},
+    {"name": "+500 XP", "prize_type": "xp", "value": 500, "probability_free": 0.03, "probability_premium": 0.13, "rarity": "rare", "description_uz": "500 ta qo'shimcha XP", "icon": "🔥"},
+    {"name": "Streak Freeze", "prize_type": "streak_freeze", "value": 1, "probability_free": 0.15, "probability_premium": 0.15, "rarity": "uncommon", "description_uz": "1 kunlik streak himoyasi", "icon": "🛡️"},
+    {"name": "Hint Token", "prize_type": "hint_token", "value": 1, "probability_free": 0.12, "probability_premium": 0.10, "rarity": "common", "description_uz": "1 ta bepul hint (ballsiz)", "icon": "💡"},
+    {"name": "2x XP Boost", "prize_type": "xp_boost", "value": 1, "probability_free": 0.05, "probability_premium": 0.05, "rarity": "rare", "description_uz": "Keyingi suhbatda 2x XP", "icon": "⚡"},
+    {"name": "1-day Premium", "prize_type": "premium_trial", "value": 1, "probability_free": 0.03, "probability_premium": 0.02, "rarity": "rare", "description_uz": "1 kunlik Premium sinov", "icon": "👑"},
+    {"name": "1-week Premium", "prize_type": "premium_trial", "value": 7, "probability_free": 0.02, "probability_premium": 0.00, "rarity": "legendary", "description_uz": "1 haftalik Premium!", "icon": "💎"},
+]
 
 _SEED_SCENARIOS: list[dict[str, object]] = [
     {
@@ -210,6 +315,43 @@ async def seed_database() -> None:
     Creates a demo user for development testing.
     """
     async with async_session_factory() as session:
+        # Seed career ranks
+        from sqlalchemy import select
+        rank_check = await session.execute(
+            select(CareerRank).limit(1)
+        )
+        intern_rank_id = None
+        if rank_check.scalar_one_or_none() is None:
+            for rd in _SEED_CAREER_RANKS:
+                rank = CareerRank(**rd)
+                session.add(rank)
+                if rd["level_order"] == 1:
+                    await session.flush()
+                    intern_rank_id = rank.id
+            await session.flush()
+            logger.info("seeded_%d_career_ranks", len(_SEED_CAREER_RANKS))
+        else:
+            logger.info("career_ranks_already_exist, skipping")
+            result = await session.execute(
+                select(CareerRank).where(CareerRank.level_order == 1)
+            )
+            intern = result.scalar_one_or_none()
+            if intern:
+                intern_rank_id = intern.id
+
+        # Seed roulette prizes
+        prize_check = await session.execute(
+            select(RoulettePrize).limit(1)
+        )
+        if prize_check.scalar_one_or_none() is None:
+            for pd in _SEED_ROULETTE_PRIZES:
+                prize = RoulettePrize(**pd)
+                session.add(prize)
+            await session.flush()
+            logger.info("seeded_%d_roulette_prizes", len(_SEED_ROULETTE_PRIZES))
+        else:
+            logger.info("roulette_prizes_already_exist, skipping")
+
         # Check if scenarios already exist
         scenario_repo = ScenarioRepository(session)
         existing = await scenario_repo.get_active(limit=1)
@@ -221,7 +363,6 @@ async def seed_database() -> None:
             logger.info("seeded_%d_scenarios", len(_SEED_SCENARIOS))
 
         # Seed daily missions for today
-        from sqlalchemy import select
         today = date.today()
         mission_check = await session.execute(
             select(DailyMission).where(DailyMission.active_date == today).limit(1)
@@ -282,20 +423,22 @@ async def seed_database() -> None:
                 level=5,
                 streak_days=7,
                 is_premium=False,
+                career_rank_id=intern_rank_id,
+                successful_conversations=0,
             )
             session.add(demo_user)
             await session.flush()
 
             # Add demo vocabulary entries
             demo_words = [
-                {"word": "deadline", "translation": "muddat", "context_sentence": "The project deadline is next Friday.", "environment": "office", "strength": 4, "times_seen": 8, "times_correct": 6},
-                {"word": "reservation", "translation": "band qilish", "context_sentence": "I have a reservation for two nights.", "environment": "hotel", "strength": 3, "times_seen": 5, "times_correct": 3},
-                {"word": "boarding pass", "translation": "chiqish kartasi", "context_sentence": "Please show your boarding pass at the gate.", "environment": "airport", "strength": 5, "times_seen": 10, "times_correct": 9},
-                {"word": "prescription", "translation": "retsept", "context_sentence": "The doctor wrote a prescription for antibiotics.", "environment": "hospital", "strength": 2, "times_seen": 4, "times_correct": 2},
-                {"word": "recommend", "translation": "tavsiya qilmoq", "context_sentence": "What do you recommend from the menu?", "environment": "restaurant", "strength": 4, "times_seen": 7, "times_correct": 5},
-                {"word": "experience", "translation": "tajriba", "context_sentence": "I have three years of experience in this field.", "environment": "job_interview", "strength": 3, "times_seen": 6, "times_correct": 4},
-                {"word": "balance", "translation": "balans", "context_sentence": "What is the minimum balance for this account?", "environment": "bank", "strength": 1, "times_seen": 2, "times_correct": 1},
-                {"word": "schedule", "translation": "jadval", "context_sentence": "Let me check the meeting schedule.", "environment": "office", "strength": 4, "times_seen": 9, "times_correct": 7},
+                {"word": "deadline", "translation": "muddat", "example_sentence": "The project deadline is next Friday.", "source_environment": "office", "mastery_level": 80, "usage_count": 8, "times_correct": 6, "times_incorrect": 2},
+                {"word": "reservation", "translation": "band qilish", "example_sentence": "I have a reservation for two nights.", "source_environment": "hotel", "mastery_level": 60, "usage_count": 5, "times_correct": 3, "times_incorrect": 2},
+                {"word": "boarding pass", "translation": "chiqish kartasi", "example_sentence": "Please show your boarding pass at the gate.", "source_environment": "airport", "mastery_level": 100, "usage_count": 10, "times_correct": 9, "times_incorrect": 1},
+                {"word": "prescription", "translation": "retsept", "example_sentence": "The doctor wrote a prescription for antibiotics.", "source_environment": "hospital", "mastery_level": 40, "usage_count": 4, "times_correct": 2, "times_incorrect": 2},
+                {"word": "recommend", "translation": "tavsiya qilmoq", "example_sentence": "What do you recommend from the menu?", "source_environment": "restaurant", "mastery_level": 80, "usage_count": 7, "times_correct": 5, "times_incorrect": 2},
+                {"word": "experience", "translation": "tajriba", "example_sentence": "I have three years of experience in this field.", "source_environment": "job_interview", "mastery_level": 60, "usage_count": 6, "times_correct": 4, "times_incorrect": 2},
+                {"word": "balance", "translation": "balans", "example_sentence": "What is the minimum balance for this account?", "source_environment": "bank", "mastery_level": 20, "usage_count": 2, "times_correct": 1, "times_incorrect": 1},
+                {"word": "schedule", "translation": "jadval", "example_sentence": "Let me check the meeting schedule.", "source_environment": "office", "mastery_level": 80, "usage_count": 9, "times_correct": 7, "times_incorrect": 2},
             ]
             for w in demo_words:
                 vocab = UserVocabulary(user_id=demo_user.id, **w)

@@ -9,6 +9,8 @@ Orchestrates the complete PvP battle lifecycle:
 
 from datetime import datetime, timezone
 
+from app.models.base import utc_now
+
 from app.core.constants import (
     PVP_LOSER_XP_CONSOLATION,
     PVP_MIN_RESPONSE_LENGTH,
@@ -146,7 +148,7 @@ class PvPService:
             (p for p in _ROLE_PAIRS if p[0] == battle.player1_role),
             random.choice(_ROLE_PAIRS),  # noqa: S311
         )
-        now = datetime.now(timezone.utc)
+        now = utc_now()
         await self._pvp_repo.update(battle.id, {
             "player2_id": user.id,
             "player2_role": role_pair[1],
@@ -281,7 +283,7 @@ class PvPService:
             "user_id": user_id,
             "message": message,
             "score": turn_score,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": utc_now().isoformat(),
         })
 
         current_p1_score = battle.player1_score or 0
@@ -310,7 +312,7 @@ class PvPService:
             )
             update_data["status"] = "completed"
             update_data["winner_id"] = winner_id
-            update_data["ended_at"] = datetime.now(timezone.utc)
+            update_data["ended_at"] = utc_now()
 
         await self._pvp_repo.update(battle.id, update_data)
 
@@ -443,7 +445,7 @@ class PvPService:
         await self._pvp_repo.update(battle.id, {
             "status": "completed",
             "winner_id": winner_id,
-            "ended_at": datetime.now(timezone.utc),
+            "ended_at": utc_now(),
         })
 
         if winner_id:

@@ -25,7 +25,7 @@ export function EnvironmentCard({
 
   const handleClick = () => {
     if (!locked) {
-      navigate(ROUTES.gamePath(`${id}?difficulty=${difficulty}`));
+      navigate(ROUTES.gamePath(id, difficulty));
     }
   };
 

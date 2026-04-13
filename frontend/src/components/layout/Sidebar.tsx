@@ -6,6 +6,7 @@ import {
   AlertCircle,
   Trophy,
   Swords,
+  BarChart3,
   LogOut,
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
@@ -23,6 +24,7 @@ const navItems = [
   { to: ROUTES.VOCABULARY, icon: BookOpen, label: 'Vocabulary' },
   { to: ROUTES.MISTAKES, icon: AlertCircle, label: 'Mistakes' },
   { to: ROUTES.LEADERBOARD, icon: Trophy, label: 'Leaderboard' },
+  { to: ROUTES.WEEKLY_REPORT, icon: BarChart3, label: 'Weekly Report' },
 ];
 
 export function Sidebar(): React.ReactElement {

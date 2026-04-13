@@ -1,0 +1,121 @@
+# Retention Features Build Log
+
+## Date: 2026-04-13
+
+## Features Implemented
+
+### 1. Career Mode (Intern → CEO)
+- **8 career ranks**: Intern, Junior Employee, Team Member, Senior Staff, Team Lead, Manager, Director, CEO
+- Each rank has: required conversations, min score threshold, CEFR level, unlocked environments/scenarios, badge icon, premium flag
+- Automatic promotion checks after each conversation completion
+- Career-aware NPC dialogue (AI adjusts tone based on player's rank)
+- Career progress API returns current/next rank, progress bars, history, unlocked scenarios
+
+**Backend files:**
+- `backend/app/models/career.py` — CareerRank + CareerHistory models
+- `backend/app/repositories/career_repo.py` — CareerRankRepository + CareerHistoryRepository
+- `backend/app/services/career_service.py` — Full promotion logic, progress tracking
+- `backend/app/api/v1/career.py` — GET /progress, GET /ranks
+
+**Frontend files:**
+- `frontend/src/types/career.ts` — CareerRank, CareerProgress, PromotionResult types
+- `frontend/src/services/career.service.ts` — API calls
+- `frontend/src/stores/career.store.ts` — Zustand store
+- `frontend/src/components/dashboard/CareerLadder.tsx` — Rank ladder with progress bars
+- `frontend/src/components/gamification/PromotionCelebration.tsx` — Celebration modal
+
+### 2. Daily Roulette
+- **9 prizes**: 50/100/200/500 XP, streak freeze, hint token, 2× XP boost, 1-day premium trial, 1-week premium trial
+- Weighted probability system (different for free/premium users)
+- Free users: 1 spin/day, Premium users: 3 spins/day
+- Inventory system for consumable items (streak freeze, hint token, XP boost)
+- Daily reset logic
+
+**Backend files:**
+- `backend/app/models/roulette.py` — RoulettePrize + UserRouletteHistory + UserInventory models
+- `backend/app/repositories/roulette_repo.py` — Prize, History, Inventory repositories
+- `backend/app/services/roulette_service.py` — Spin logic, prize application, inventory management
+- `backend/app/api/v1/roulette.py` — GET /status, POST /spin, GET /inventory
+
+**Frontend files:**
+- `frontend/src/types/roulette.ts` — Prize, SpinResult, InventoryItem types
+- `frontend/src/services/roulette.service.ts` — API calls
+- `frontend/src/stores/roulette.store.ts` — Zustand store with spin animation state
+- `frontend/src/components/gamification/RouletteModal.tsx` — Spinning wheel with prize display
+- `frontend/src/components/dashboard/RouletteCard.tsx` — Dashboard card with spin availability
+- `frontend/src/components/dashboard/InventoryBar.tsx` — Consumable items display
+
+### 3. Weekly Report + AI Coach
+- Auto-generated weekly analytics (conversations, scores, words, streaks, XP)
+- Score trend tracking (improving/stable/declining)
+- Top mistakes analysis from the week
+- Strong/weak area identification from conversation feedback
+- AI coach advice in Uzbek (GPT-4o-mini, premium-gated)
+- Free users see limited report; premium users get full report + AI coaching
+- Report history with 8-week lookback
+
+**Backend files:**
+- `backend/app/models/weekly_report.py` — WeeklyReport model (18+ fields)
+- `backend/app/repositories/weekly_report_repo.py` — get_for_week, get_latest, get_history
+- `backend/app/services/weekly_report_service.py` — Report generation, AI advice, premium gating
+- `backend/app/api/v1/reports.py` — GET /latest, GET /history, POST /{id}/read
+
+**Frontend files:**
+- `frontend/src/types/report.ts` — WeeklyReport, ReportSummary types
+- `frontend/src/services/report.service.ts` — API calls
+- `frontend/src/stores/report.store.ts` — Zustand store
+- `frontend/src/pages/WeeklyReportPage.tsx` — Full report page with all sections
+- `frontend/src/components/dashboard/WeeklyReportCard.tsx` — Dashboard card with unread indicator
+
+## Integration Points
+
+### Conversation Flow Integration
+- `conversation_service.py` — After session completion, calls `CareerService.increment_successful_conversation()`
+- Promotion result included in session summary response
+- SessionSummary.tsx shows promotion celebration inline
+
+### AI Prompt Integration
+- `ai_conversation_manager.py` — Accepts optional `career_rank` parameter
+- NPC adjusts language complexity and professional expectations based on career rank
+- Career context appended to system prompt
+
+### Seed Data
+- `seed_data.py` — Seeds 8 career ranks and 9 roulette prizes on startup
+- Demo user assigned Intern rank
+
+### Modified Existing Files
+- `backend/app/models/user.py` — Added career_rank_id (FK), successful_conversations, career_started_at, last_roulette_date, roulette_spins_today
+- `backend/app/models/__init__.py` — Registered new models
+- `backend/app/api/v1/router.py` — Registered 3 new routers (career, roulette, reports)
+- `backend/app/services/conversation_service.py` — Career integration
+- `backend/app/services/ai_conversation_manager.py` — Career-aware prompts
+- `frontend/src/constants/api.ts` — Added CAREER, ROULETTE, REPORTS endpoints
+- `frontend/src/constants/routes.ts` — Added WEEKLY_REPORT route
+- `frontend/src/types/conversation.ts` — Added PromotionInfo to SessionSummaryResponse
+- `frontend/src/routes/index.tsx` — Added WeeklyReportPage route
+- `frontend/src/pages/DashboardPage.tsx` — Added CareerLadder, RouletteCard, InventoryBar, WeeklyReportCard
+- `frontend/src/components/layout/Sidebar.tsx` — Added Weekly Report nav item
+- `frontend/src/components/game/SessionSummary.tsx` — Added promotion display
+
+## API Endpoints Added
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| GET | /api/v1/career/progress | Yes | Career progress with rank/next rank/history |
+| GET | /api/v1/career/ranks | No | All 8 career ranks |
+| GET | /api/v1/roulette/status | Yes | Spin availability + prize list |
+| POST | /api/v1/roulette/spin | Yes | Execute spin |
+| GET | /api/v1/roulette/inventory | Yes | User's consumable items |
+| GET | /api/v1/reports/latest | Yes | Latest weekly report (auto-generates) |
+| GET | /api/v1/reports/history | Yes | Last 8 weeks summaries |
+| POST | /api/v1/reports/{id}/read | Yes | Mark report as read |
+
+## Testing Results
+- ✅ Docker build successful (frontend + backend)
+- ✅ All tables created with fresh schema
+- ✅ Seed data loaded (8 ranks, 9 prizes, demo user with Intern rank)
+- ✅ GET /career/ranks — Returns all 8 ranks
+- ✅ GET /career/progress — Returns current rank, progress bars, next rank
+- ✅ GET /roulette/status — Returns spin availability and prize list
+- ✅ POST /roulette/spin — Returns prize result, updates XP
+- ✅ GET /reports/latest — Auto-generates and returns weekly report
+- ✅ Frontend builds without TypeScript errors

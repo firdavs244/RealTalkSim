@@ -4,7 +4,7 @@ This is the main coordinator for starting conversations, processing responses,
 and generating summaries. Delegates to AI services for evaluation and NPC responses.
 """
 
-from datetime import datetime, timezone
+from datetime import datetime
 
 from app.core.constants import TURNS_PER_LEVEL
 from app.core.exceptions import NotFoundException, ValidationException
@@ -17,11 +17,15 @@ from app.repositories.scenario_repo import ScenarioRepository
 from app.repositories.user_repo import UserRepository
 from app.repositories.vocabulary_repo import VocabularyRepository
 from app.repositories.mistake_repo import MistakeRepository
+from app.repositories.career_repo import CareerRankRepository, CareerHistoryRepository
 from app.services.ai_conversation_manager import AIConversationManager
 from app.services.ai_evaluator import AIEvaluator
 from app.services.ai_scenario_generator import AIScenarioGenerator
+from app.services.career_service import CareerService
 from app.services.freemium_service import FreemiumService
 from app.services.xp_service import XPService
+
+from app.models.base import utc_now
 
 logger = get_logger(__name__)
 
@@ -59,6 +63,12 @@ class ConversationService:
         self._evaluator = AIEvaluator()
         self._npc_manager = AIConversationManager()
         self._scenario_gen = AIScenarioGenerator()
+        self._career_service = CareerService(
+            rank_repo=CareerRankRepository(session_repo.session),
+            history_repo=CareerHistoryRepository(session_repo.session),
+            session_repo=session_repo,
+            user_repo=user_repo,
+        )
 
     async def start_conversation(
         self,
@@ -263,6 +273,14 @@ class ConversationService:
             )
 
         history_for_npc = await self._build_npc_history(session_id)
+
+        # Get career rank name for NPC personality adjustment
+        career_rank_name = None
+        if user.career_rank_id:
+            rank = await self._career_service._rank_repo.get_by_id(user.career_rank_id)
+            if rank:
+                career_rank_name = rank.name
+
         npc_next = await self._npc_manager.generate_npc_response(
             npc_personality_prompt=scenario.npc_personality_prompt,
             conversation_history=history_for_npc,
@@ -272,6 +290,7 @@ class ConversationService:
             turn_number=session.current_turn,
             max_turns=session.max_turns,
             user_level=user.preferred_level,
+            career_rank=career_rank_name,
         )
 
         session.current_turn += 1
@@ -363,7 +382,7 @@ class ConversationService:
         session.total_xp_earned = total_xp
         session.outcome = outcome["outcome"]
         session.outcome_description = outcome["description"]
-        session.ended_at = datetime.now(timezone.utc)
+        session.ended_at = utc_now()
         await self._session_repo.session.flush()
 
         # Only award the XP for the final turn here — earlier turns'
@@ -373,6 +392,11 @@ class ConversationService:
         leveled_up, new_level = XPService.check_level_up(old_xp, old_xp + last_xp)
         if leveled_up and new_level is not None:
             await self._user_repo.update_level(user.id, new_level)
+
+        # Career progression check
+        promotion_result = await self._career_service.increment_successful_conversation(
+            user.id, avg_score
+        )
 
         all_words_used: list[str] = []
         all_words_missed: list[str] = []
@@ -396,12 +420,29 @@ class ConversationService:
         return {
             "session_id": session.id,
             "scenario_title": getattr(scenario, "situation_title", ""),
+            "turn_number": session.max_turns,
+            "score": avg_score,
             "total_score": avg_score,
             "xp_earned": total_xp,
             "level_up": leveled_up,
             "new_level": new_level,
             "outcome": outcome["outcome"],
             "outcome_description": outcome["description"],
+            "npc_next_message": None,
+            "npc_mood": session.npc_mood,
+            "combo_count": 0,
+            "words_progress": [],
+            "feedback": {
+                "vocabulary_score": last_evaluation.get("vocabulary_score", 0),
+                "grammar_score": last_evaluation.get("grammar_score", 0),
+                "tone_score": last_evaluation.get("tone_score", 0),
+                "completeness_score": last_evaluation.get("completeness_score", 0),
+                "grammar_feedback": last_evaluation.get("grammar_feedback", ""),
+                "tone_feedback": last_evaluation.get("tone_feedback", ""),
+                "suggestion": last_evaluation.get("suggestion", ""),
+                "improved_version": last_evaluation.get("improved_version", ""),
+                "cultural_tip": last_evaluation.get("cultural_tip", ""),
+            },
             "turns": [
                 {
                     "turn_number": t.turn_number,
@@ -417,6 +458,7 @@ class ConversationService:
             "mistake_patterns": list(set(all_mistake_types)),
             "cultural_tips": all_cultural_tips,
             "is_final_turn": True,
+            "promotion": promotion_result,
         }
 
     async def get_session_summary(

@@ -1,11 +1,11 @@
 """User model — accounts, gamification, subscription, and usage tracking."""
 
-from datetime import datetime, timezone
+from datetime import date, datetime
 
-from sqlalchemy import Boolean, Date, DateTime, Integer, String
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.models.base import Base, TimestampMixin
+from app.models.base import Base, TimestampMixin, utc_now
 
 
 class User(TimestampMixin, Base):
@@ -70,6 +70,25 @@ class User(TimestampMixin, Base):
         Boolean, nullable=False, default=True
     )
 
+    # Career progression
+    career_rank_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("career_ranks.id"), nullable=True, default=None
+    )
+    successful_conversations: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0
+    )
+    career_started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(), nullable=True, default=None
+    )
+
+    # Daily roulette
+    last_roulette_date: Mapped[date | None] = mapped_column(
+        Date, nullable=True, default=None
+    )
+    roulette_spins_today: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0
+    )
+
     # Relationships
     vocabularies: Mapped[list["UserVocabulary"]] = relationship(
         "UserVocabulary", back_populates="user", lazy="select"
@@ -92,7 +111,7 @@ class User(TimestampMixin, Base):
             return False
         if (
             self.premium_expires_at is not None
-            and self.premium_expires_at < datetime.now(timezone.utc)
+            and self.premium_expires_at < utc_now()
         ):
             return False
         return True

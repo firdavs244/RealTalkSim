@@ -32,7 +32,7 @@ export function DailyMissionCard({ missions, isLoading }: DailyMissionCardProps)
               <MissionItem
                 key={mission.id}
                 mission={mission}
-                onStart={() => navigate(ROUTES.gamePath(`${mission.environment}?difficulty=${mission.difficulty}`))}
+                onStart={() => navigate(ROUTES.gamePath(mission.environment, mission.difficulty))}
               />
             ))}
           </div>

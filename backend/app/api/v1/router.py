@@ -11,6 +11,9 @@ from app.api.v1.scenarios import router as scenarios_router
 from app.api.v1.pvp import router as pvp_router
 from app.api.v1.translate import router as translate_router
 from app.api.v1.vocabulary import router as vocabulary_router
+from app.api.v1.career import router as career_router
+from app.api.v1.roulette import router as roulette_router
+from app.api.v1.reports import router as reports_router
 
 api_v1_router = APIRouter(prefix="/api/v1")
 api_v1_router.include_router(
@@ -39,4 +42,13 @@ api_v1_router.include_router(
 )
 api_v1_router.include_router(
     pvp_router, prefix="/pvp", tags=["PvP Battles"]
+)
+api_v1_router.include_router(
+    career_router, prefix="/career", tags=["Career Mode"]
+)
+api_v1_router.include_router(
+    roulette_router, prefix="/roulette", tags=["Daily Roulette"]
+)
+api_v1_router.include_router(
+    reports_router, prefix="/reports", tags=["Weekly Reports"]
 )

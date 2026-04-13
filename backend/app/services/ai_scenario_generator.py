@@ -5,9 +5,9 @@ Every method has fallback logic so the app never crashes due to AI failures.
 
 import json
 
-from openai import AsyncOpenAI, APIError, APITimeoutError, RateLimitError
+from openai import APIError, APITimeoutError, RateLimitError
 
-from app.core.config import get_settings
+from app.core.ai_client import get_ai_client, get_ai_model
 from app.core.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -82,10 +82,9 @@ class AIScenarioGenerator:
     """Generates conversation scenarios using GPT-4o-mini with fallback."""
 
     def __init__(self) -> None:
-        """Initialize the OpenAI client."""
-        settings = get_settings()
-        self._client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
-        self._model = settings.OPENAI_MODEL
+        """Initialize the AI client."""
+        self._client = get_ai_client()
+        self._model = get_ai_model()
 
     async def generate_scenario(
         self,

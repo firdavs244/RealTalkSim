@@ -1,12 +1,12 @@
 """PvP battle model — real-time player vs player conversations."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, Integer, JSON, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base
+from app.models.base import Base, utc_now
 
 
 class PvPBattle(Base):
@@ -72,11 +72,11 @@ class PvPBattle(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(),
         server_default=func.now(),
-        default=lambda: datetime.now(timezone.utc),
+        default=utc_now,
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(),
         server_default=func.now(),
-        onupdate=lambda: datetime.now(timezone.utc),
-        default=lambda: datetime.now(timezone.utc),
+        onupdate=utc_now,
+        default=utc_now,
     )

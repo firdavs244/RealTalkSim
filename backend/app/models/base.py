@@ -14,7 +14,8 @@ UUID Compatibility Note:
 DateTime Note:
     SQLite does not support timezone-aware datetimes at the DB level.
     We use DateTime(timezone=False) in column definitions and handle
-    timezone awareness in Python code (always UTC).
+    timezone awareness in Python code (always UTC). All Python
+    datetimes are naive UTC — use utc_now() to get current time.
 """
 
 import uuid
@@ -22,6 +23,15 @@ from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, String, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+def utc_now() -> datetime:
+    """Return current UTC time as a naive datetime (no tzinfo).
+
+    asyncpg strictly rejects timezone-aware datetimes for
+    TIMESTAMP WITHOUT TIME ZONE columns. All times are assumed UTC.
+    """
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 class Base(DeclarativeBase):
@@ -43,11 +53,11 @@ class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(
         DateTime(),
         server_default=func.now(),
-        default=lambda: datetime.now(timezone.utc),
+        default=utc_now,
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(),
         server_default=func.now(),
-        onupdate=lambda: datetime.now(timezone.utc),
-        default=lambda: datetime.now(timezone.utc),
+        onupdate=utc_now,
+        default=utc_now,
     )

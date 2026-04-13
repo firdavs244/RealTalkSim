@@ -1,6 +1,8 @@
 """Vocabulary service — manages user word mastery and statistics."""
 
-from datetime import datetime, timezone
+from datetime import datetime
+
+from app.models.base import utc_now
 
 from app.core.constants import (
     MASTERY_DECREMENT_INCORRECT,
@@ -86,7 +88,7 @@ class VocabularyService:
                     "times_correct": 1,
                     "usage_count": 1,
                     "source_environment": environment,
-                    "last_practiced": datetime.now(timezone.utc),
+                    "last_practiced": utc_now(),
                 })
             else:
                 await self._repo.update_mastery_correct(user_id, word)
@@ -101,7 +103,7 @@ class VocabularyService:
                     "mastery_level": MASTERY_MIN,
                     "times_incorrect": 1,
                     "source_environment": environment,
-                    "last_practiced": datetime.now(timezone.utc),
+                    "last_practiced": utc_now(),
                 })
             else:
                 await self._repo.update_mastery_incorrect(user_id, word)

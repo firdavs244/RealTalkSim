@@ -61,7 +61,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({
         session,
         isLoading: false,
-        gamePhase: 'dialog',
+        gamePhase: 'briefing',
         npcMood: 'neutral',
         comboCount: 0,
         turnHistory: [],

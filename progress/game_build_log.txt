@@ -1,0 +1,76 @@
+# Game System Build Log
+
+## Overview
+Complete game system implementation for RealTalk Simulator — Phaser.js 2D world with React conversation UI, speech support (TTS/STT), real-time word tracking, and full gameplay loop.
+
+## Architecture
+
+### Phaser Engine (`src/game/`)
+- **EventBridge.ts** — Static pub/sub bridge between Phaser scenes and React components
+- **config.ts** — Game constants (800×600, 32px tiles, 20×15 grid, camera zoom 1.8)
+- **PhaserGame.ts** — Lifecycle manager (create/destroy/isRunning)
+
+### World Generation (`src/game/world/`)
+- **AssetGenerator.ts** — Programmatic sprite/tile generation using CanvasTexture (no external assets)
+- **MapFactory.ts** — Tile grids for office and airport environments with collision data
+
+### Entities (`src/game/entities/`)
+- **Player.ts** — Arcade sprite with 4-directional movement, cursor keys
+- **NPC.ts** — Arcade sprite with nameTag, interactIcon, proximity detection, mood display
+
+### Scenes (`src/game/scenes/`)
+- **BootScene.ts** — Asset generation + animation creation
+- **BaseGameScene.ts** — Shared rendering, collision, camera, EventBridge listener logic
+- **OfficeScene.ts** / **AirportScene.ts** — Environment-specific configs
+
+### Hooks (`src/hooks/`)
+- **useConversation.ts** — Orchestrator combining game store + hint/timer state
+- **useSpeechSynthesis.ts** — Web Speech API TTS (speak/stop/isSpeaking)
+- **useSpeechRecognition.ts** — Web Speech API STT (start/stop/transcript/interim)
+- **useTimer.ts** — Simple interval counter for response timing
+
+### Game Components (`src/components/game/`)
+**Pre-game:**
+- GameHeader, MoodIndicator, TurnCounter, StressMeter
+- InteractionHint, ExitConfirmDialog, ScenarioBriefing
+
+**Conversation:**
+- ConversationPanel (master container), NPCMessage (typewriter + TTS)
+- TranslationPopup, RequiredWordsTracker, HintPanel
+- InputModeToggle, ResponseInput, SpeechInput
+
+**Feedback:**
+- TurnFeedback, SessionSummary, ScoreBreakdown, WordsProgress
+
+### Page & Shell
+- **GamePage.tsx** — Route entry, validates environment, full-screen layout
+- **GameShell.tsx** — Master container managing Phaser lifecycle, EventBridge, phase-based rendering
+
+## Game Flow (GamePhase state machine)
+1. `idle` → User on dashboard
+2. `briefing` → ScenarioBriefing shown with scenario details
+3. `exploring` → Phaser world rendered, player walks around
+4. `dialog` → ConversationPanel slides up from bottom
+5. `responding` → User typing/speaking response
+6. `evaluating` → AI evaluating response
+7. `turn_feedback` → TurnFeedback overlay with score
+8. `summary` → SessionSummary with full score breakdown
+9. `complete` → Game finished
+
+## Key Design Decisions
+- **No external assets** — All sprites generated programmatically via CanvasTexture
+- **Full-screen game** — GamePage route outside AppLayout (no sidebar/nav)
+- **EventBridge pattern** — Decouples Phaser and React without coupling to stores
+- **Phaser cleanup** — destroy() calls EventBridge.clear() to prevent memory leaks
+- **noUncheckedIndexedAccess** — All array access guarded for TypeScript strict mode
+
+## Files Created (30+)
+- 8 Phaser engine files
+- 4 React hooks
+- 18 game components
+- 7 test files (24 tests)
+
+## Verification
+- `tsc --noEmit`: 0 errors
+- `vite build`: successful (2024 KB JS output)
+- `vitest run`: 25 files, 88 tests, all passing

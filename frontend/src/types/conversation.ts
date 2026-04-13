@@ -1,3 +1,10 @@
+export interface ErrorDetail {
+  wrong: string;
+  correct: string;
+  explanation_uz: string;
+  rule_en: string;
+}
+
 export interface FeedbackDetail {
   vocabulary_score: number;
   grammar_score: number;
@@ -8,6 +15,8 @@ export interface FeedbackDetail {
   suggestion: string;
   improved_version: string;
   cultural_tip: string;
+  errors?: ErrorDetail[];
+  corrected_full?: string;
 }
 
 export interface WordProgress {
@@ -65,6 +74,13 @@ export interface TurnSummary {
   feedback: FeedbackDetail | null;
 }
 
+export interface PromotionInfo {
+  promoted: boolean;
+  new_rank?: { name: string; badge_icon: string; level_order: number };
+  xp_bonus?: number;
+  reason?: string;
+}
+
 export interface SessionSummaryResponse {
   session_id: string;
   scenario_title: string;
@@ -79,6 +95,7 @@ export interface SessionSummaryResponse {
   words_to_review: string[];
   mistake_patterns: string[];
   cultural_tips: string[];
+  promotion?: PromotionInfo | null;
 }
 
 export interface ConversationHistoryItem {

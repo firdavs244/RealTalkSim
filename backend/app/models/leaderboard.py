@@ -1,7 +1,7 @@
 """Leaderboard model — monthly XP snapshots and prize tracking."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime
 
 from sqlalchemy import (
     Boolean,
@@ -15,7 +15,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base
+from app.models.base import Base, utc_now
 
 
 class LeaderboardSnapshot(Base):
@@ -63,5 +63,5 @@ class LeaderboardSnapshot(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(),
         server_default=func.now(),
-        default=lambda: datetime.now(timezone.utc),
+        default=utc_now,
     )

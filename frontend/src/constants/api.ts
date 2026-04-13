@@ -43,4 +43,18 @@ export const API_ENDPOINTS = {
     CANCEL: (battleId: string): string => `/pvp/queue/${battleId}`,
     DETAILS: (battleId: string): string => `/pvp/${battleId}`,
   },
+  CAREER: {
+    PROGRESS: '/career/progress',
+    RANKS: '/career/ranks',
+  },
+  ROULETTE: {
+    STATUS: '/roulette/status',
+    SPIN: '/roulette/spin',
+    INVENTORY: '/roulette/inventory',
+  },
+  REPORTS: {
+    LATEST: '/reports/latest',
+    HISTORY: '/reports/history',
+    MARK_READ: (reportId: string): string => `/reports/${reportId}/read`,
+  },
 } as const;

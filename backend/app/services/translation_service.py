@@ -2,8 +2,7 @@
 
 import json
 
-from openai import AsyncOpenAI
-
+from app.core.ai_client import get_ai_client, get_ai_model
 from app.core.config import get_settings
 from app.core.logging_config import get_logger
 from app.services.cache_service import CacheService
@@ -17,10 +16,10 @@ class TranslationService:
     """Translates English text to Uzbek using OpenAI with Redis caching."""
 
     def __init__(self) -> None:
-        """Initialize OpenAI client and cache service."""
+        """Initialize AI client and cache service."""
         _settings = get_settings()
-        self._client = AsyncOpenAI(api_key=_settings.OPENAI_API_KEY)
-        self._model = _settings.OPENAI_MODEL
+        self._client = get_ai_client()
+        self._model = get_ai_model()
         self._cache = CacheService(_settings.REDIS_URL)
 
     async def translate(self, text: str) -> dict[str, str]:

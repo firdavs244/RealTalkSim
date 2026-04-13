@@ -1,6 +1,6 @@
 """Vocabulary repository — data access for user vocabulary mastery."""
 
-from datetime import datetime, timezone
+from datetime import datetime
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -13,6 +13,7 @@ from app.core.constants import (
     MASTERY_MIN,
     MASTERY_THRESHOLD_MASTERED,
 )
+from app.models.base import utc_now
 from app.models.vocabulary import UserVocabulary
 from app.repositories.base import BaseRepository
 
@@ -144,7 +145,7 @@ class VocabularyRepository(BaseRepository[UserVocabulary]):
         entry.mastery_level = min(
             entry.mastery_level + MASTERY_INCREMENT_CORRECT, MASTERY_MAX
         )
-        entry.last_practiced = datetime.now(timezone.utc)
+        entry.last_practiced = utc_now()
         await self.session.flush()
         return entry
 
@@ -167,7 +168,7 @@ class VocabularyRepository(BaseRepository[UserVocabulary]):
         entry.mastery_level = max(
             entry.mastery_level - MASTERY_DECREMENT_INCORRECT, MASTERY_MIN
         )
-        entry.last_practiced = datetime.now(timezone.utc)
+        entry.last_practiced = utc_now()
         await self.session.flush()
         return entry
 

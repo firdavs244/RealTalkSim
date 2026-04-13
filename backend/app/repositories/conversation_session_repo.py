@@ -1,11 +1,12 @@
 """Conversation session repository — data access for conversation sessions."""
 
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from uuid import UUID
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.base import utc_now
 from app.models.conversation import ConversationSession
 from app.repositories.base import BaseRepository
 
@@ -136,7 +137,6 @@ class ConversationSessionRepository(BaseRepository[ConversationSession]):
         """
         today_start = datetime(
             *date.today().timetuple()[:3],
-            tzinfo=timezone.utc,
         )
         stmt = select(ConversationSession).where(
             ConversationSession.user_id == str(user_id),
@@ -159,6 +159,6 @@ class ConversationSessionRepository(BaseRepository[ConversationSession]):
         if active is None:
             return False
         active.status = "abandoned"
-        active.ended_at = datetime.now(timezone.utc)
+        active.ended_at = utc_now()
         await self.session.flush()
         return True

@@ -1,11 +1,12 @@
 """Mission repository — data access for daily missions and user progress."""
 
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.base import utc_now
 from app.models.mission import DailyMission, UserMission
 from app.repositories.base import BaseRepository
 
@@ -106,7 +107,7 @@ class MissionRepository(BaseRepository[DailyMission]):
         user_mission = await self.get_user_mission_status(user_id, mission_id)
         if user_mission is not None:
             user_mission.completed = True
-            user_mission.completed_at = datetime.now(timezone.utc)
+            user_mission.completed_at = utc_now()
             await self.session.flush()
             return user_mission
 
@@ -114,7 +115,7 @@ class MissionRepository(BaseRepository[DailyMission]):
             user_id=str(user_id),
             mission_id=str(mission_id),
             completed=True,
-            completed_at=datetime.now(timezone.utc),
+            completed_at=utc_now(),
         )
         self.session.add(new_um)
         await self.session.flush()

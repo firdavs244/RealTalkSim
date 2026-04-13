@@ -90,6 +90,15 @@ class RespondRequest(BaseModel):
         return value
 
 
+class ErrorDetail(BaseModel):
+    """Individual error with Uzbek explanation."""
+
+    wrong: str = ""
+    correct: str = ""
+    explanation_uz: str = ""
+    rule_en: str = ""
+
+
 class FeedbackDetail(BaseModel):
     """Detailed AI feedback for a turn."""
 
@@ -102,6 +111,8 @@ class FeedbackDetail(BaseModel):
     suggestion: str = ""
     improved_version: str = ""
     cultural_tip: str = ""
+    errors: list[ErrorDetail] = []
+    corrected_full: str = ""
 
 
 class WordProgress(BaseModel):

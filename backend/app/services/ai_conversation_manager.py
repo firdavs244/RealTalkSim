@@ -5,9 +5,9 @@ Manages NPC dialogue with personality, mood awareness, and CEFR-level adjustment
 
 import json
 
-from openai import AsyncOpenAI, APIError, APITimeoutError, RateLimitError
+from openai import APIError, APITimeoutError, RateLimitError
 
-from app.core.config import get_settings
+from app.core.ai_client import get_ai_client, get_ai_model
 from app.core.constants import NPC_MOODS
 from app.core.logging_config import get_logger
 
@@ -76,10 +76,9 @@ class AIConversationManager:
     """Generates NPC responses using AI with pre-written fallbacks."""
 
     def __init__(self) -> None:
-        """Initialize the OpenAI client."""
-        settings = get_settings()
-        self._client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
-        self._model = settings.OPENAI_MODEL
+        """Initialize the AI client."""
+        self._client = get_ai_client()
+        self._model = get_ai_model()
 
     async def generate_npc_response(
         self,
@@ -91,6 +90,7 @@ class AIConversationManager:
         turn_number: int,
         max_turns: int,
         user_level: str,
+        career_rank: str | None = None,
     ) -> str:
         """Generate what the NPC says next in the conversation.
 
@@ -103,6 +103,7 @@ class AIConversationManager:
             turn_number: Current turn number.
             max_turns: Maximum turns in this conversation.
             user_level: The user's CEFR level.
+            career_rank: Optional career rank name for career-aware dialogue.
 
         Returns:
             NPC's response text.
@@ -110,12 +111,19 @@ class AIConversationManager:
         is_final = turn_number >= max_turns
         turn_instruction = _FINAL_TURN_INSTRUCTION if is_final else _NORMAL_TURN_INSTRUCTION
 
+        career_context = ""
+        if career_rank:
+            career_context = (
+                f"\nThe student's current career rank is '{career_rank}'. "
+                "Adjust your expectations and tone accordingly — treat them as someone at that level in a professional setting."
+            )
+
         system_prompt = _NPC_SYSTEM_TEMPLATE.format(
             personality_prompt=npc_personality_prompt,
             user_level=user_level,
             mood=npc_mood,
             turn_instruction=turn_instruction,
-        )
+        ) + career_context
 
         messages: list[dict[str, str]] = [
             {"role": "system", "content": system_prompt},

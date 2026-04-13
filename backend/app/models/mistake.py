@@ -14,7 +14,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.models.base import Base, TimestampMixin
+from app.models.base import Base, TimestampMixin, utc_now
 
 
 class MistakeLog(TimestampMixin, Base):
@@ -54,16 +54,12 @@ class MistakeLog(TimestampMixin, Base):
     first_seen_at: Mapped[datetime] = mapped_column(
         DateTime(),
         server_default=func.now(),
-        default=lambda: __import__("datetime").datetime.now(
-            __import__("datetime").timezone.utc
-        ),
+        default=utc_now,
     )
     last_seen_at: Mapped[datetime] = mapped_column(
         DateTime(),
         server_default=func.now(),
-        default=lambda: __import__("datetime").datetime.now(
-            __import__("datetime").timezone.utc
-        ),
+        default=utc_now,
     )
 
     # Relationships

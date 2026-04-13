@@ -81,10 +81,32 @@ Pages (src/pages/):
   VocabularyPage.tsx    - Filters + word grid with store integration
   MistakesPage.tsx      - Mistake journal wrapper
   LeaderboardPage.tsx   - Podium + ranking table
-  GamePage.tsx          - Placeholder for Day 2
+  GamePage.tsx          - Full-screen game entry, validates environment, reads params
   NotFoundPage.tsx      - 404 page
   PvPBattlePage.tsx     - PvP battle lobby + matchmaking + real-time battle
   PvPHistoryPage.tsx    - Battle history list
+
+Game Components (src/components/game/):
+  GameShell.tsx           - Master container: Phaser lifecycle, EventBridge, phase rendering
+  GameHeader.tsx          - Back button, scenario title, mood indicator, turn counter
+  MoodIndicator.tsx       - Color dot + mood label (angry/annoyed/neutral/pleased/impressed)
+  TurnCounter.tsx         - Turn X/Y display
+  StressMeter.tsx         - Animated timer-based stress bar
+  InteractionHint.tsx     - Bouncing "Press SPACE" proximity prompt
+  ExitConfirmDialog.tsx   - Confirm before leaving game
+  ScenarioBriefing.tsx    - Pre-game briefing with scenario details, objectives, required words
+  ConversationPanel.tsx   - Slide-up panel: NPC message + words + hints + input
+  NPCMessage.tsx          - Typewriter effect + TTS listen + translate buttons
+  TranslationPopup.tsx    - Uzbek translation overlay
+  RequiredWordsTracker.tsx - Color-coded word badges + combo counter
+  HintPanel.tsx           - Collapsible 3-level hints with score penalty info
+  InputModeToggle.tsx     - Write/Speak mode switch
+  ResponseInput.tsx       - Textarea with timer, char count, submit button
+  SpeechInput.tsx         - Speech recognition with waveform, transcript preview
+  TurnFeedback.tsx        - Post-turn score overlay with grade + corrections
+  SessionSummary.tsx      - End-of-session summary with expandable details
+  ScoreBreakdown.tsx      - Category-by-category scoring details
+  WordsProgress.tsx       - Vocabulary progress from session
 
 PvP Components (src/components/pvp/):
   PvPScoreboard.tsx     - Two-player scoreboard with roles and turn tracker
@@ -111,4 +133,23 @@ Premium Components (src/components/premium/):
   UpgradeButton.tsx       - Gradient button with crown icon
   UsageCounter.tsx        - Usage bar with near-limit/at-limit coloring
 
-TOTAL: 63 components + 10 pages = 73 React components
+TOTAL: 83 components + 10 pages = 93 React components
+
+Game Engine (src/game/):
+  EventBridge.ts          - Static pub/sub for Phaser↔React communication
+  config.ts               - Game constants (dimensions, tile size, speeds)
+  PhaserGame.ts           - Phaser lifecycle manager (create/destroy)
+  world/AssetGenerator.ts - Programmatic sprite/tile generation (no external assets)
+  world/MapFactory.ts     - Office/Airport tile grids with collision data
+  entities/Player.ts      - 4-directional arcade sprite with cursor controls
+  entities/NPC.ts         - NPC sprite with name tag, proximity, mood display
+  scenes/BootScene.ts     - Asset generation + animation creation
+  scenes/BaseGameScene.ts - Shared scene logic (rendering, physics, camera)
+  scenes/OfficeScene.ts   - Office environment config
+  scenes/AirportScene.ts  - Airport environment config
+
+Custom Hooks (src/hooks/):
+  useConversation.ts      - Game store orchestrator with hint/timer state
+  useSpeechSynthesis.ts   - Web Speech API TTS
+  useSpeechRecognition.ts - Web Speech API STT
+  useTimer.ts             - Response timing counter

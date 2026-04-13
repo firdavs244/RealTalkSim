@@ -8,5 +8,9 @@ export const ROUTES = {
   GAME: '/game/:id',
   PVP: '/pvp',
   PVP_HISTORY: '/pvp/history',
-  gamePath: (id: string): string => `/game/${id}`,
+  WEEKLY_REPORT: '/report',
+  gamePath: (id: string, difficulty?: string): string => {
+    const base = `/game/${id}`;
+    return difficulty ? `${base}?difficulty=${encodeURIComponent(difficulty)}` : base;
+  },
 } as const;

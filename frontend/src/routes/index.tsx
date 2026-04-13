@@ -13,6 +13,7 @@ import { LeaderboardPage } from '@/pages/LeaderboardPage';
 import { GamePage } from '@/pages/GamePage';
 import { PvPBattlePage } from '@/pages/PvPBattlePage';
 import { PvPHistoryPage } from '@/pages/PvPHistoryPage';
+import { WeeklyReportPage } from '@/pages/WeeklyReportPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 const routes: RouteObject[] = [
@@ -55,10 +56,6 @@ const routes: RouteObject[] = [
             element: <LeaderboardPage />,
           },
           {
-            path: ROUTES.GAME,
-            element: <GamePage />,
-          },
-          {
             path: ROUTES.PVP,
             element: <PvPBattlePage />,
           },
@@ -66,7 +63,15 @@ const routes: RouteObject[] = [
             path: ROUTES.PVP_HISTORY,
             element: <PvPHistoryPage />,
           },
+          {
+            path: ROUTES.WEEKLY_REPORT,
+            element: <WeeklyReportPage />,
+          },
         ],
+      },
+      {
+        path: ROUTES.GAME,
+        element: <GamePage />,
       },
     ],
   },

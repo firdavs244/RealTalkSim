@@ -5,14 +5,17 @@ them by importing this single module.
 """
 
 from app.models.base import Base, TimestampMixin
+from app.models.career import CareerHistory, CareerRank
 from app.models.conversation import ConversationSession, ConversationTurn
 from app.models.leaderboard import LeaderboardSnapshot
 from app.models.mistake import MistakeLog
 from app.models.mission import DailyMission, UserMission
 from app.models.pvp import PvPBattle
+from app.models.roulette import RoulettePrize, UserInventory, UserRouletteHistory
 from app.models.scenario import Scenario
 from app.models.user import User
 from app.models.vocabulary import UserVocabulary
+from app.models.weekly_report import WeeklyReport
 
 __all__ = [
     "Base",
@@ -27,4 +30,10 @@ __all__ = [
     "UserMission",
     "PvPBattle",
     "LeaderboardSnapshot",
+    "CareerRank",
+    "CareerHistory",
+    "RoulettePrize",
+    "UserRouletteHistory",
+    "UserInventory",
+    "WeeklyReport",
 ]

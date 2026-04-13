@@ -1,11 +1,12 @@
 """Mistake repository — data access for mistake pattern tracking."""
 
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.base import utc_now
 from app.models.mistake import MistakeLog
 from app.repositories.base import BaseRepository
 
@@ -108,7 +109,7 @@ class MistakeRepository(BaseRepository[MistakeLog]):
         if entry is None:
             return None
         entry.occurrence_count += 1
-        entry.last_seen_at = datetime.now(timezone.utc)
+        entry.last_seen_at = utc_now()
         entry.is_resolved = False
         await self.session.flush()
         return entry
@@ -125,7 +126,7 @@ class MistakeRepository(BaseRepository[MistakeLog]):
         Returns:
             List of recent MistakeLog entries.
         """
-        cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+        cutoff = utc_now() - timedelta(days=days)
         stmt = (
             select(MistakeLog)
             .where(

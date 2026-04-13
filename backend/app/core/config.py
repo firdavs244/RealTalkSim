@@ -41,12 +41,28 @@ class Settings(BaseSettings):
         description="JWT token expiration in minutes (default 24 hours)",
     )
     OPENAI_API_KEY: str = Field(
-        ...,
+        default="",
         description="OpenAI API key (can be placeholder in dev)",
     )
     OPENAI_MODEL: str = Field(
         default="gpt-4o-mini",
         description="OpenAI model identifier",
+    )
+    GROQ_API_KEY: str = Field(
+        default="",
+        description="Groq API key for dev/free-tier LLM and STT",
+    )
+    GROQ_MODEL: str = Field(
+        default="llama-3.3-70b-versatile",
+        description="Groq LLM model identifier",
+    )
+    GROQ_STT_MODEL: str = Field(
+        default="whisper-large-v3-turbo",
+        description="Groq speech-to-text model identifier",
+    )
+    AI_PROVIDER: Literal["openai", "groq"] = Field(
+        default="openai",
+        description="Which AI provider to use: openai or groq",
     )
     ENVIRONMENT: Literal["development", "testing", "production"] = Field(
         default="development",

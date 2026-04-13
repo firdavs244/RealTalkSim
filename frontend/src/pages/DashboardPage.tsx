@@ -10,6 +10,10 @@ import { QuickActions } from '@/components/dashboard/QuickActions';
 import { OnboardingWizard, hasCompletedOnboarding } from '@/components/onboarding/OnboardingWizard';
 import { BadgeGrid } from '@/components/gamification/BadgeGrid';
 import { StreakHeatmap } from '@/components/gamification/StreakHeatmap';
+import { CareerLadder } from '@/components/dashboard/CareerLadder';
+import { RouletteCard } from '@/components/dashboard/RouletteCard';
+import { InventoryBar } from '@/components/dashboard/InventoryBar';
+import { WeeklyReportCard } from '@/components/dashboard/WeeklyReportCard';
 import { evaluateBadges } from '@/constants/badges';
 import { useProgressStore } from '@/stores/progress.store';
 import { getVocabularyStats } from '@/services/vocabulary.service';
@@ -79,12 +83,16 @@ export function DashboardPage(): React.ReactElement {
         </div>
         <div>
           <QuickActions />
+          <RouletteCard />
+          <WeeklyReportCard />
+          <InventoryBar />
           {stats && (
             <>
               <StreakHeatmap streakDays={stats.streak_days} />
               <BadgeGrid badges={badges} />
             </>
           )}
+          <CareerLadder />
         </div>
       </div>
     </PageContainer>

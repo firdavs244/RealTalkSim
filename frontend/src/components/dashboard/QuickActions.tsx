@@ -9,7 +9,7 @@ export function QuickActions(): React.ReactElement {
     <div className="space-y-3">
       <Button
         fullWidth
-        onClick={() => navigate(ROUTES.gamePath('office?difficulty=A2'))}
+        onClick={() => navigate(ROUTES.gamePath('office', 'A2'))}
       >
         Quick Practice
       </Button>
