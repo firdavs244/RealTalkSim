@@ -28,23 +28,21 @@ export function ConversationPanel({ conversation }: ConversationPanelProps): Rea
 
   return (
     <motion.div
-      initial={{ y: '100%' }}
-      animate={{ y: 0 }}
-      exit={{ y: '100%' }}
+      initial={{ x: '100%' }}
+      animate={{ x: 0 }}
+      exit={{ x: '100%' }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
-      className="absolute bottom-0 left-0 right-0 z-20 rounded-t-2xl shadow-2xl max-h-[45vh] overflow-y-auto"
-      style={{ backgroundColor: 'rgba(15,15,25,0.92)', backdropFilter: 'blur(8px)' }}
+      className="absolute top-0 right-0 bottom-0 z-20 w-full sm:w-[420px] flex flex-col shadow-2xl"
+      style={{ backgroundColor: 'rgba(15,15,25,0.95)', backdropFilter: 'blur(12px)' }}
     >
-      <div className="max-w-2xl mx-auto p-4 space-y-3">
-        {/* Chat-like message area */}
-        <div className="space-y-2 max-h-[20vh] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600">
-          <NPCMessage
-            npcName={conversation.npcName}
-            message={conversation.currentNPCMessage}
-            mood={conversation.npcMood}
-            onTranslate={conversation.markTranslationUsed}
-          />
-        </div>
+      <div className="flex-1 min-h-0 flex flex-col p-4 gap-3">
+        {/* NPC message — takes only what it needs */}
+        <NPCMessage
+          npcName={conversation.npcName}
+          message={conversation.currentNPCMessage}
+          mood={conversation.npcMood}
+          onTranslate={conversation.markTranslationUsed}
+        />
 
         <RequiredWordsTracker
           words={conversation.currentRequiredWords}
@@ -76,21 +74,24 @@ export function ConversationPanel({ conversation }: ConversationPanelProps): Rea
           <InputModeToggle mode={inputMode} onChange={setInputMode} />
         </div>
 
-        {inputMode === 'write' ? (
-          <ResponseInput
-            value={userInput}
-            onChange={setUserInput}
-            onSubmit={() => void handleSubmitText()}
-            timer={conversation.responseSeconds}
-            isLoading={conversation.isLoading}
-          />
-        ) : (
-          <SpeechInput
-            onSubmit={(t) => void handleSubmitSpeech(t)}
-            isLoading={conversation.isLoading}
-            onSwitchToWrite={() => setInputMode('write')}
-          />
-        )}
+        {/* Input at the bottom — flex-shrink-0 keeps it visible */}
+        <div className="flex-shrink-0">
+          {inputMode === 'write' ? (
+            <ResponseInput
+              value={userInput}
+              onChange={setUserInput}
+              onSubmit={() => void handleSubmitText()}
+              timer={conversation.responseSeconds}
+              isLoading={conversation.isLoading}
+            />
+          ) : (
+            <SpeechInput
+              onSubmit={(t) => void handleSubmitSpeech(t)}
+              isLoading={conversation.isLoading}
+              onSwitchToWrite={() => setInputMode('write')}
+            />
+          )}
+        </div>
       </div>
     </motion.div>
   );

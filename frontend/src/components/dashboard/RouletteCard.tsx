@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/Card';
+import { Dices } from 'lucide-react';
 import { useRouletteStore } from '@/stores/roulette.store';
 import { RouletteModal } from '@/components/gamification/RouletteModal';
 
@@ -15,9 +16,9 @@ export function RouletteCard(): React.ReactElement {
     <>
       <Card hover onClick={() => setShowModal(true)}>
         <div className="flex items-center gap-3">
-          <span className="text-3xl">🎰</span>
+          <Dices className="w-7 h-7 text-accent-violet flex-shrink-0" />
           <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-semibold text-gray-700">Daily Roulette</h3>
+            <h3 className="text-sm font-semibold text-gray-200">Daily Roulette</h3>
             {status ? (
               <p className="text-xs text-gray-500">
                 {status.can_spin
@@ -25,11 +26,11 @@ export function RouletteCard(): React.ReactElement {
                   : 'Come back tomorrow'}
               </p>
             ) : (
-              <p className="text-xs text-gray-400">Loading...</p>
+              <p className="text-xs text-gray-500">Loading...</p>
             )}
           </div>
           {status?.can_spin && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
               Ready
             </span>
           )}

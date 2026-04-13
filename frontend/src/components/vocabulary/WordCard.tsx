@@ -19,7 +19,7 @@ export function WordCard({ word }: WordCardProps): React.ReactElement {
   return (
     <Card hover>
       <div className="flex items-start justify-between mb-2">
-        <span className="text-base font-medium text-gray-900">{word.word}</span>
+        <span className="text-base font-medium text-gray-100">{word.word}</span>
         <Badge variant={getMasteryVariant(word.mastery_level)} size="sm">
           {word.mastery_level}%
         </Badge>

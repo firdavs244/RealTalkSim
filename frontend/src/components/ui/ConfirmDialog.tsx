@@ -24,7 +24,7 @@ export function ConfirmDialog({
 }: ConfirmDialogProps): React.ReactElement {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm" showClose={false}>
-      <p className="text-sm text-gray-600 mb-6">{message}</p>
+      <p className="text-sm text-gray-400 mb-6">{message}</p>
       <div className="flex justify-end gap-3">
         <Button variant="secondary" size="sm" onClick={onClose}>
           {cancelLabel}

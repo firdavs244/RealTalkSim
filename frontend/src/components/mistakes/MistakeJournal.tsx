@@ -120,8 +120,8 @@ export function MistakeJournal(): React.ReactElement {
               className={cn(
                 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-colors',
                 activeFilter === filter
-                  ? 'bg-indigo-100 text-indigo-700'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200',
+                  ? 'bg-accent-violet/15 text-accent-violet'
+                  : 'bg-white/[0.06] text-gray-400 hover:bg-white/[0.08]',
               )}
             >
               {FILTER_LABELS[filter]}
@@ -134,12 +134,12 @@ export function MistakeJournal(): React.ReactElement {
           ))}
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+        <label className="flex items-center gap-2 text-sm text-gray-400 cursor-pointer">
           <input
             type="checkbox"
             checked={showResolved}
             onChange={(e) => setShowResolved(e.target.checked)}
-            className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+            className="rounded border-white/[0.15] bg-white/[0.04] text-accent-violet focus:ring-accent-violet/50"
           />
           Show resolved
         </label>

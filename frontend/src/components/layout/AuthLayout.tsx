@@ -20,25 +20,25 @@ export function AuthLayout(): React.ReactElement {
   return (
     <div className="min-h-screen flex">
       {/* Left brand panel — hidden on mobile */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-gray-50 to-white flex-col justify-center px-16">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">RealTalk</h1>
-        <p className="text-lg text-gray-500 mb-10">
+      <div className="hidden lg:flex lg:w-1/2 bg-surface-100/60 backdrop-blur-2xl border-r border-white/[0.06] flex-col justify-center px-16">
+        <h1 className="text-3xl font-bold text-gradient mb-2">RealTalk</h1>
+        <p className="text-lg text-gray-400 mb-10">
           Practice English in real-world scenarios
         </p>
         <div className="space-y-5">
           {features.map((f) => (
             <div key={f.text} className="flex items-start gap-3">
-              <div className="mt-0.5 w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center flex-shrink-0">
-                <f.icon className="w-4 h-4 text-indigo-600" />
+              <div className="mt-0.5 w-8 h-8 rounded-xl bg-accent-violet/15 flex items-center justify-center flex-shrink-0">
+                <f.icon className="w-4 h-4 text-accent-violet" />
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">{f.text}</p>
+              <p className="text-sm text-gray-300 leading-relaxed">{f.text}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Right form panel */}
-      <div className="flex-1 flex items-center justify-center p-6 bg-white">
+      <div className="flex-1 flex items-center justify-center p-6 bg-surface">
         <div className="w-full max-w-sm">
           <Outlet />
         </div>

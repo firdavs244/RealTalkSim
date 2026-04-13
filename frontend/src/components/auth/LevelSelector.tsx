@@ -10,7 +10,7 @@ interface LevelSelectorProps {
 export function LevelSelector({ value, onChange }: LevelSelectorProps): React.ReactElement {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1.5">English Level</label>
+      <label className="block text-sm font-medium text-gray-300 mb-1.5">English Level</label>
       <div className="grid grid-cols-3 gap-2">
         {CEFR_LEVELS.map((level) => {
           const selected = value === level;
@@ -20,17 +20,17 @@ export function LevelSelector({ value, onChange }: LevelSelectorProps): React.Re
               type="button"
               onClick={() => onChange(level)}
               className={cn(
-                'flex flex-col items-center gap-1 p-3 rounded-lg border text-center transition-colors',
+                'flex flex-col items-center gap-1 p-3 rounded-xl border text-center transition-all duration-200',
                 selected
-                  ? 'border-indigo-500 bg-indigo-50'
-                  : 'border-gray-200 hover:bg-gray-50',
+                  ? 'border-accent-violet bg-accent-violet/10 shadow-glow-sm'
+                  : 'border-white/[0.06] hover:bg-white/[0.04]',
               )}
             >
               <div className="flex items-center gap-1">
-                <span className={cn('text-sm font-semibold', selected ? 'text-indigo-700' : 'text-gray-900')}>
+                <span className={cn('text-sm font-semibold', selected ? 'text-accent-violet' : 'text-gray-200')}>
                   {level}
                 </span>
-                {selected && <Check className="w-3.5 h-3.5 text-indigo-600" />}
+                {selected && <Check className="w-3.5 h-3.5 text-accent-violet" />}
               </div>
               <span className="text-[10px] text-gray-500 leading-tight">
                 {LEVEL_DESCRIPTIONS[level as CEFRLevel]?.split('—')[1]?.trim()}

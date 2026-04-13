@@ -42,16 +42,16 @@ export function MistakeItem({ mistake, onResolve, isResolving }: MistakeItemProp
           </div>
 
           <div className="flex items-center gap-2 text-sm mb-2">
-            <span className="line-through text-red-600 bg-red-50 px-1.5 py-0.5 rounded">
+            <span className="line-through text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded">
               {mistake.original_text}
             </span>
-            <ArrowRight className="h-3.5 w-3.5 text-gray-400 shrink-0" />
-            <span className="text-green-700 bg-green-50 px-1.5 py-0.5 rounded font-medium">
+            <ArrowRight className="h-3.5 w-3.5 text-gray-500 shrink-0" />
+            <span className="text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-medium">
               {mistake.corrected_text}
             </span>
           </div>
 
-          <p className="text-sm text-gray-600">{mistake.explanation}</p>
+          <p className="text-sm text-gray-300">{mistake.explanation}</p>
           {mistake.explanation_uz && (
             <p className="text-sm text-gray-500 mt-1 italic">{mistake.explanation_uz}</p>
           )}

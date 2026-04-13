@@ -26,8 +26,8 @@ export function PvPHistoryPage(): React.ReactElement {
     <PageContainer title="PvP History">
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Swords className="w-6 h-6 text-indigo-600" />
-          <h1 className="text-xl font-bold text-gray-900">Battle History</h1>
+          <Swords className="w-6 h-6 text-accent-violet" />
+          <h1 className="text-xl font-bold text-gray-100">Battle History</h1>
         </div>
         <Button
           variant="primary"
@@ -41,7 +41,7 @@ export function PvPHistoryPage(): React.ReactElement {
 
       {isLoading ? (
         <div className="flex justify-center py-12">
-          <Spinner size="lg" className="text-indigo-600" />
+          <Spinner size="lg" className="text-accent-violet" />
         </div>
       ) : (
         <PvPHistoryList battles={history} />

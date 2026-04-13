@@ -29,9 +29,9 @@ export function Card({
       onClick={onClick}
       onKeyDown={onClick ? (e) => e.key === 'Enter' && onClick() : undefined}
       className={cn(
-        'bg-white border border-gray-200 rounded-xl',
+        'bg-white/[0.04] backdrop-blur-xl border border-white/[0.06] rounded-2xl',
         paddingMap[padding],
-        hover && 'transition-all duration-150 hover:-translate-y-px hover:shadow-sm cursor-pointer',
+        hover && 'glass-hover cursor-pointer',
         onClick && 'cursor-pointer',
         className,
       )}

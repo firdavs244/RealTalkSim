@@ -20,7 +20,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-gray-700 mb-1.5">
+          <label htmlFor={inputId} className="block text-sm font-medium text-gray-300 mb-1.5">
             {label}
           </label>
         )}
@@ -35,13 +35,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             type={inputType}
             className={cn(
-              'block w-full rounded-lg border h-10 px-3 text-sm',
-              'transition-colors duration-150',
-              'placeholder:text-gray-400',
-              'focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500',
+              'block w-full rounded-xl border h-10 px-3 text-sm',
+              'bg-white/[0.04] text-gray-100',
+              'transition-all duration-200',
+              'placeholder:text-gray-500',
+              'focus:outline-none focus:border-accent-violet/50 focus:ring-1 focus:ring-accent-violet/30',
               leftIcon && 'pl-10',
               (rightIcon || isPassword) && 'pr-10',
-              error ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-gray-300',
+              error ? 'border-rose-500/50 focus:border-rose-500/50 focus:ring-rose-500/30' : 'border-white/[0.08]',
               className,
             )}
             {...props}
@@ -51,7 +52,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               type="button"
               tabIndex={-1}
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-300"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -62,7 +63,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             </div>
           )}
         </div>
-        {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-1 text-sm text-rose-400">{error}</p>}
         {helperText && !error && <p className="mt-1 text-sm text-gray-500">{helperText}</p>}
       </div>
     );

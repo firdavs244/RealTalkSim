@@ -46,7 +46,7 @@ export function PvPBattlePage(): React.ReactElement {
   return (
     <PageContainer title="PvP Battle">
       {error && (
-        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+        <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-sm text-rose-400">
           {error}
         </div>
       )}
@@ -92,7 +92,7 @@ export function PvPBattlePage(): React.ReactElement {
 
       {(phase === 'matched' || phase === 'battle') && !battleStatus && (
         <div className="flex items-center justify-center min-h-[40vh]">
-          <Spinner size="lg" className="text-indigo-600" />
+          <Spinner size="lg" className="text-accent-violet" />
         </div>
       )}
 

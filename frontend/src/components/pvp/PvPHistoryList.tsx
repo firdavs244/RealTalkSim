@@ -20,23 +20,23 @@ export function PvPHistoryList({ battles }: PvPHistoryListProps): React.ReactEle
       {battles.map((battle) => (
         <div
           key={battle.battle_id}
-          className="flex items-center justify-between bg-white rounded-lg border border-gray-200 px-4 py-3"
+          className="flex items-center justify-between bg-white/[0.04] backdrop-blur-sm rounded-xl border border-white/[0.06] px-4 py-3"
         >
           <div className="flex items-center gap-3">
             <div
               className={cn(
                 'w-8 h-8 rounded-full flex items-center justify-center',
-                battle.won ? 'bg-green-100' : 'bg-red-100',
+                battle.won ? 'bg-emerald-500/15' : 'bg-rose-500/15',
               )}
             >
               {battle.won ? (
-                <Trophy className="w-4 h-4 text-green-600" />
+                <Trophy className="w-4 h-4 text-emerald-400" />
               ) : (
-                <X className="w-4 h-4 text-red-500" />
+                <X className="w-4 h-4 text-rose-400" />
               )}
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-900">
+              <p className="text-sm font-medium text-gray-200">
                 vs {battle.opponent_name}
               </p>
               <p className="text-xs text-gray-500">
@@ -48,7 +48,7 @@ export function PvPHistoryList({ battles }: PvPHistoryListProps): React.ReactEle
             <p
               className={cn(
                 'text-sm font-semibold',
-                battle.won ? 'text-green-600' : 'text-red-600',
+                battle.won ? 'text-emerald-400' : 'text-rose-400',
               )}
             >
               {battle.player_score ?? 0} - {battle.opponent_score ?? 0}

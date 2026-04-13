@@ -58,10 +58,11 @@ export function ResponseInput({
           rows={3}
           className={cn(
             'block w-full rounded-lg border px-3 py-2 text-sm resize-none',
+            'bg-white/5 text-gray-100',
             'transition-colors duration-150',
-            'placeholder:text-gray-400',
+            'placeholder:text-gray-500',
             'focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500',
-            error ? 'border-red-500' : 'border-gray-300',
+            error ? 'border-red-500' : 'border-gray-600',
           )}
         />
         <div className="absolute top-2 right-2 flex items-center gap-2">
@@ -70,13 +71,13 @@ export function ResponseInput({
           </span>
         </div>
         <div className="absolute bottom-2 right-2">
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-gray-500">
             {value.length}/{maxLength}
           </span>
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-600 mt-1">{error}</p>}
+      {error && <p className="text-sm text-red-400 mt-1">{error}</p>}
 
       <Button
         onClick={handleSubmit}

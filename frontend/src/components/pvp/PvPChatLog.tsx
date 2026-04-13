@@ -15,9 +15,9 @@ export function PvPChatLog({
   yourPlayer,
 }: PvPChatLogProps): React.ReactElement {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm flex-1 overflow-hidden flex flex-col">
-      <div className="px-4 py-3 border-b border-gray-100">
-        <h3 className="text-sm font-semibold text-gray-900">Conversation</h3>
+    <div className="glass flex-1 overflow-hidden flex flex-col">
+      <div className="px-4 py-3 border-b border-white/[0.06]">
+        <h3 className="text-sm font-semibold text-gray-200">Conversation</h3>
       </div>
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {turns.length === 0 && (
@@ -41,8 +41,8 @@ export function PvPChatLog({
                 className={cn(
                   'rounded-xl px-4 py-2.5 text-sm',
                   isYou
-                    ? 'bg-indigo-600 text-white rounded-br-sm'
-                    : 'bg-gray-100 text-gray-900 rounded-bl-sm',
+                    ? 'bg-gradient-to-r from-accent-violet to-accent-blue text-white rounded-br-sm'
+                    : 'bg-white/[0.06] text-gray-200 rounded-bl-sm',
                 )}
               >
                 {turn.message}
@@ -52,10 +52,10 @@ export function PvPChatLog({
                   className={cn(
                     'text-[10px] font-medium',
                     turn.turn_score >= 70
-                      ? 'text-green-600'
+                      ? 'text-emerald-400'
                       : turn.turn_score >= 40
-                        ? 'text-amber-600'
-                        : 'text-red-600',
+                        ? 'text-amber-400'
+                        : 'text-rose-400',
                   )}
                 >
                   +{turn.turn_score} pts

@@ -38,7 +38,7 @@ export function VocabFilters({
             searchQuery ? (
               <button
                 onClick={() => onSearchChange('')}
-                className="pointer-events-auto text-gray-400 hover:text-gray-600"
+                className="pointer-events-auto text-gray-500 hover:text-gray-300"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -54,8 +54,8 @@ export function VocabFilters({
             className={cn(
               'px-3 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap',
               masteryFilter === f.value
-                ? 'bg-indigo-600 text-white'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200',
+                ? 'bg-gradient-to-r from-accent-violet to-accent-blue text-white'
+                : 'bg-white/[0.06] text-gray-400 hover:bg-white/[0.08]',
             )}
           >
             {f.label} ({counts[f.value]})

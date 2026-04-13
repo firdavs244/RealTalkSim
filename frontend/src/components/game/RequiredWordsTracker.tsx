@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/Badge';
+import { Flame } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 interface RequiredWordsTrackerProps {
@@ -26,19 +27,24 @@ export function RequiredWordsTracker({
               key={word}
               variant={used ? 'success' : 'outline'}
               size="sm"
-              className="transition-colors duration-200"
+              className={cn(
+                'transition-colors duration-200',
+                used
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                  : 'bg-white/10 text-gray-300 border-white/15',
+              )}
             >
               {used ? `✓ ${word}` : word}
             </Badge>
           );
         })}
         {comboCount > 0 && (
-          <span className={cn('text-sm font-semibold text-amber-500 ml-2')}>
-            🔥 {comboCount}x
+          <span className={cn('text-sm font-semibold text-amber-500 ml-2 flex items-center gap-1')}>
+            <Flame className="w-3.5 h-3.5" /> {comboCount}x
           </span>
         )}
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-gray-400">
         {usedCount}/{words.length} words used
       </p>
     </div>

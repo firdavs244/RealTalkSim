@@ -18,7 +18,7 @@ export function RankingTable({ entries, currentUserId }: RankingTableProps): Rea
       <div className="overflow-x-auto">
       <table className="w-full min-w-[400px]">
         <thead>
-          <tr className="border-b border-gray-200">
+          <tr className="border-b border-white/[0.06]">
             <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">
               Rank
             </th>
@@ -33,7 +33,7 @@ export function RankingTable({ entries, currentUserId }: RankingTableProps): Rea
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-white/[0.04]">
           {remaining.map((entry) => (
             <RankingRow
               key={entry.user_id}

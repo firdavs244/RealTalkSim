@@ -22,9 +22,9 @@ export function LimitReachedModal({
 }: LimitReachedModalProps): React.ReactElement {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full mx-4 overflow-hidden">
+      <div className="bg-surface-100/90 backdrop-blur-2xl border border-white/[0.08] rounded-2xl shadow-xl max-w-sm w-full mx-4 overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-5 text-center relative">
+        <div className="bg-gradient-to-r from-accent-violet to-accent-blue px-6 py-5 text-center relative">
           <button
             onClick={onClose}
             className="absolute top-3 right-3 text-white/70 hover:text-white"
@@ -42,7 +42,7 @@ export function LimitReachedModal({
 
         {/* Body */}
         <div className="px-6 py-5 space-y-4">
-          <p className="text-sm text-gray-600 text-center">
+          <p className="text-sm text-gray-400 text-center">
             Upgrade to Premium for unlimited access to all features
           </p>
 
@@ -54,8 +54,8 @@ export function LimitReachedModal({
               { icon: Shield, text: 'Priority AI feedback' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-center gap-2.5">
-                <Icon className="w-4 h-4 text-indigo-600 flex-shrink-0" />
-                <span className="text-sm text-gray-700">{text}</span>
+                <Icon className="w-4 h-4 text-accent-violet flex-shrink-0" />
+                <span className="text-sm text-gray-300">{text}</span>
               </div>
             ))}
           </div>
@@ -66,7 +66,7 @@ export function LimitReachedModal({
           </Button>
           <button
             onClick={onClose}
-            className="w-full text-center text-sm text-gray-500 hover:text-gray-700"
+            className="w-full text-center text-sm text-gray-500 hover:text-gray-300"
           >
             Maybe later
           </button>

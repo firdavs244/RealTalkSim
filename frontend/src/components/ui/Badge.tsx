@@ -2,11 +2,11 @@ import type { ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 
 const variantStyles = {
-  default: 'bg-indigo-50 text-indigo-700',
-  success: 'bg-emerald-50 text-emerald-700',
-  warning: 'bg-amber-50 text-amber-700',
-  danger: 'bg-rose-50 text-rose-700',
-  outline: 'bg-white border border-gray-200 text-gray-600',
+  default: 'bg-accent-violet/15 text-accent-violet border border-accent-violet/20',
+  success: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20',
+  warning: 'bg-amber-500/15 text-amber-400 border border-amber-500/20',
+  danger: 'bg-rose-500/15 text-rose-400 border border-rose-500/20',
+  outline: 'bg-white/[0.04] border border-white/[0.1] text-gray-400',
 } as const;
 
 const sizeStyles = {

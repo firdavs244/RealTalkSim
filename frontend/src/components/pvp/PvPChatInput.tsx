@@ -29,7 +29,7 @@ export function PvPChatInput({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+    <div className="glass p-4">
       <form onSubmit={handleSubmit} className="flex gap-3">
         <textarea
           value={message}
@@ -38,10 +38,10 @@ export function PvPChatInput({
           disabled={disabled}
           rows={2}
           className={cn(
-            'flex-1 resize-none rounded-lg border border-gray-300 px-4 py-2.5',
-            'text-sm text-gray-900 placeholder:text-gray-400',
-            'focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500',
-            'disabled:bg-gray-50 disabled:cursor-not-allowed',
+            'flex-1 resize-none rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-2.5',
+            'text-sm text-gray-100 placeholder:text-gray-500',
+            'focus:border-accent-violet focus:ring-1 focus:ring-accent-violet/50',
+            'disabled:opacity-40 disabled:cursor-not-allowed',
           )}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
@@ -95,7 +95,7 @@ export function PvPChatInput({
         </div>
       </form>
       {message.trim().length > 0 && message.trim().length < 10 && (
-        <p className="text-xs text-amber-600 mt-2">
+        <p className="text-xs text-amber-400 mt-2">
           Minimum 10 characters required ({message.trim().length}/10)
         </p>
       )}

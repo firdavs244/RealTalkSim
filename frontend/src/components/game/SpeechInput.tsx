@@ -1,4 +1,4 @@
-import { Mic, MicOff } from 'lucide-react';
+import { Mic, MicOff, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
 import { cn } from '@/utils/cn';
@@ -38,8 +38,8 @@ export function SpeechInput({ onSubmit, isLoading, onSwitchToWrite }: SpeechInpu
   if (!isListening && transcript) {
     return (
       <div className="space-y-3">
-        <div className="border border-gray-200 rounded-lg p-3">
-          <p className="text-sm text-gray-900">{transcript}</p>
+        <div className="border border-white/[0.1] rounded-lg p-3">
+          <p className="text-sm text-gray-200">{transcript}</p>
         </div>
         <div className="flex gap-2">
           <Button
@@ -47,7 +47,7 @@ export function SpeechInput({ onSubmit, isLoading, onSwitchToWrite }: SpeechInpu
             onClick={() => resetTranscript()}
             fullWidth
           >
-            🔄 Try Again
+            <RefreshCw className="w-3.5 h-3.5 mr-1" /> Try Again
           </Button>
           <Button
             onClick={() => onSubmit(transcript)}

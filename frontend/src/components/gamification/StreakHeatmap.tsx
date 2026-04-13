@@ -24,14 +24,14 @@ export function StreakHeatmap({
   const weekLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+    <div className="glass p-5">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Flame className="w-5 h-5 text-orange-500" />
-          <h3 className="text-sm font-semibold text-gray-900">Activity Streak</h3>
+          <Flame className="w-5 h-5 text-amber-400" />
+          <h3 className="text-sm font-semibold text-gray-200">Activity Streak</h3>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-lg font-bold text-orange-600">{streakDays}</span>
+          <span className="text-lg font-bold text-amber-400">{streakDays}</span>
           <span className="text-xs text-gray-500">days</span>
         </div>
       </div>
@@ -54,8 +54,8 @@ export function StreakHeatmap({
               className={cn(
                 'w-full aspect-square rounded-sm',
                 day.active
-                  ? 'bg-green-400'
-                  : 'bg-gray-100',
+                  ? 'bg-emerald-500/80'
+                  : 'bg-white/[0.04]',
               )}
               title={day.date.toLocaleDateString()}
             />
@@ -66,10 +66,10 @@ export function StreakHeatmap({
       {/* Legend */}
       <div className="flex items-center justify-end gap-1 mt-3">
         <span className="text-[9px] text-gray-400">Less</span>
-        <div className="w-2.5 h-2.5 rounded-sm bg-gray-100" />
-        <div className="w-2.5 h-2.5 rounded-sm bg-green-200" />
-        <div className="w-2.5 h-2.5 rounded-sm bg-green-400" />
-        <div className="w-2.5 h-2.5 rounded-sm bg-green-600" />
+        <div className="w-2.5 h-2.5 rounded-sm bg-white/[0.04]" />
+        <div className="w-2.5 h-2.5 rounded-sm bg-emerald-500/30" />
+        <div className="w-2.5 h-2.5 rounded-sm bg-emerald-500/60" />
+        <div className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
         <span className="text-[9px] text-gray-400">More</span>
       </div>
     </div>

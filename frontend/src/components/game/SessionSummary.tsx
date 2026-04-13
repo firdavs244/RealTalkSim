@@ -7,6 +7,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { cn } from '@/utils/cn';
 import { useAuthStore } from '@/stores/auth.store';
 import { getXPProgressPercent } from '@/constants/levels';
+import { CheckCircle2, AlertTriangle, Globe, ArrowUp, Trophy } from 'lucide-react';
 import type { useConversation } from '@/hooks/useConversation';
 
 interface SessionSummaryProps {
@@ -54,14 +55,14 @@ export function SessionSummary({
   if (isLoading || !summary) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-3">
-        <Spinner size="lg" className="text-indigo-400" />
+        <Spinner size="lg" className="text-accent-violet" />
         <p className="text-sm text-gray-400">Analyzing your conversation...</p>
       </div>
     );
   }
 
   const score = summary.total_score;
-  const scoreColor = score >= 70 ? 'text-emerald-600' : score >= 50 ? 'text-amber-600' : 'text-rose-600';
+  const scoreColor = score >= 70 ? 'text-emerald-400' : score >= 50 ? 'text-amber-400' : 'text-rose-400';
   const ringColor = score >= 70 ? 'stroke-emerald-500' : score >= 50 ? 'stroke-amber-500' : 'stroke-rose-500';
   const scoreLabel =
     score >= 90 ? 'Outstanding!' :
@@ -71,9 +72,10 @@ export function SessionSummary({
     score >= 50 ? 'Keep practicing!' : "Don't give up!";
 
   const outcomeColor =
-    score >= 70 ? 'border-emerald-500 bg-emerald-50' :
-    score >= 50 ? 'border-amber-500 bg-amber-50' : 'border-rose-500 bg-rose-50';
-  const outcomeIcon = score >= 70 ? '✅' : score >= 50 ? '⚠️' : '⚠️';
+    score >= 70 ? 'border-emerald-500/40 bg-emerald-500/10' :
+    score >= 50 ? 'border-amber-500/40 bg-amber-500/10' : 'border-rose-500/40 bg-rose-500/10';
+  const OutcomeIcon = score >= 70 ? CheckCircle2 : AlertTriangle;
+  const outcomeIconColor = score >= 70 ? 'text-emerald-400' : score >= 50 ? 'text-amber-400' : 'text-rose-400';
 
   // Calculate average feedback from turns
   const avgFeedback = turnHistory.length > 0 ? {
@@ -89,13 +91,13 @@ export function SessionSummary({
 
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-[420px] w-full mx-4 max-h-[85vh] overflow-y-auto">
+      <div className="bg-surface-100/90 backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-2xl max-w-[420px] w-full mx-4 max-h-[85vh] overflow-y-auto">
         <div className="py-6 px-5 space-y-5">
           {/* Score Circle */}
           <div className="text-center">
             <div className="relative inline-block w-24 h-24 mb-2">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#E5E7EB" strokeWidth="8" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="8" />
                 <circle
                   cx="50"
                   cy="50"
@@ -111,12 +113,15 @@ export function SessionSummary({
                 <span className={cn('text-2xl font-bold', scoreColor)}>{animatedScore}</span>
               </div>
             </div>
-            <p className="text-sm text-gray-500">{scoreLabel}</p>
+            <p className="text-sm text-gray-400">{scoreLabel}</p>
           </div>
 
           {/* Outcome */}
           <div className={cn('border-l-4 rounded-lg p-3', outcomeColor)}>
-            <p className="text-sm text-gray-800">{outcomeIcon} {summary.outcome_description}</p>
+            <p className="text-sm text-gray-200 flex items-center gap-1.5">
+              <OutcomeIcon className={cn('w-4 h-4 flex-shrink-0', outcomeIconColor)} />
+              {summary.outcome_description}
+            </p>
           </div>
 
           {/* Score Breakdown - compact */}
@@ -128,24 +133,24 @@ export function SessionSummary({
           />
 
           {/* XP - compact */}
-          <div className="bg-gradient-to-r from-amber-50 to-amber-100 rounded-xl p-4">
-            <p className="text-xl font-bold text-amber-700 mb-1">+{summary.xp_earned} XP</p>
+          <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
+            <p className="text-xl font-bold text-amber-400 mb-1">+{summary.xp_earned} XP</p>
             <ProgressBar value={xpProgress} color="bg-amber-500" size="sm" />
-            <p className="text-xs text-amber-600 mt-1">Level {summary.new_level ?? user?.level}</p>
+            <p className="text-xs text-amber-400/70 mt-1">Level {summary.new_level ?? user?.level}</p>
             {summary.level_up && (
-              <p className="text-base font-semibold text-indigo-700 mt-1">
-                🎉 Level Up! Level {summary.new_level}!
+              <p className="text-base font-semibold text-accent-violet mt-1 flex items-center gap-1.5">
+                <ArrowUp className="w-4 h-4" /> Level Up! Level {summary.new_level}!
               </p>
             )}
           </div>
 
           {/* Career Promotion */}
           {summary.promotion?.promoted && summary.promotion.new_rank && (
-            <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-4 text-center">
-              <span className="text-3xl block mb-1">{summary.promotion.new_rank.badge_icon}</span>
-              <p className="text-sm font-semibold text-indigo-900">Promoted to {summary.promotion.new_rank.name}!</p>
+            <div className="bg-accent-violet/10 border border-accent-violet/20 rounded-xl p-4 text-center">
+              <Trophy className="w-8 h-8 text-accent-violet mx-auto mb-1" />
+              <p className="text-sm font-semibold text-gray-100">Promoted to {summary.promotion.new_rank.name}!</p>
               {summary.promotion.xp_bonus && (
-                <p className="text-xs text-indigo-600 mt-0.5">+{summary.promotion.xp_bonus} XP bonus</p>
+                <p className="text-xs text-accent-violet/70 mt-0.5">+{summary.promotion.xp_bonus} XP bonus</p>
               )}
             </div>
           )}
@@ -158,10 +163,10 @@ export function SessionSummary({
 
           {/* Cultural Tips */}
           {summary.cultural_tips.length > 0 && (
-            <div className="bg-gray-50 rounded-lg p-3">
-              <p className="text-xs font-medium text-gray-700 mb-1">🌍 Cultural Insight</p>
+            <div className="bg-white/[0.04] border border-white/[0.06] rounded-lg p-3">
+              <p className="text-xs font-medium text-gray-300 mb-1 flex items-center gap-1"><Globe className="w-3.5 h-3.5" /> Cultural Insight</p>
               {summary.cultural_tips.map((tip: string, i: number) => (
-                <p key={i} className="text-xs text-gray-600">{tip}</p>
+                <p key={i} className="text-xs text-gray-400">{tip}</p>
               ))}
             </div>
           )}

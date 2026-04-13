@@ -14,22 +14,22 @@ export function UserRankBanner({ rank, totalParticipants }: UserRankBannerProps)
   const percentile = Math.round(((totalParticipants - rank) / totalParticipants) * 100);
 
   return (
-    <Card className="bg-indigo-50 border-indigo-200">
+    <Card className="bg-accent-violet/10 border-accent-violet/20">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-100 rounded-lg">
-            <Medal className="h-5 w-5 text-indigo-600" />
+          <div className="p-2 bg-accent-violet/15 rounded-xl">
+            <Medal className="h-5 w-5 text-accent-violet" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-indigo-900">Your Rank: #{rank}</p>
-            <p className="text-xs text-indigo-600">
+            <p className="text-sm font-semibold text-gray-100">Your Rank: #{rank}</p>
+            <p className="text-xs text-accent-violet">
               Top {percentile > 0 ? `${percentile}%` : 'N/A'} of {formatXP(totalParticipants)} players
             </p>
           </div>
         </div>
         <div className={cn(
           'text-2xl font-bold',
-          rank <= 3 ? 'text-yellow-600' : rank <= 10 ? 'text-indigo-600' : 'text-gray-600',
+          rank <= 3 ? 'text-amber-400' : rank <= 10 ? 'text-accent-violet' : 'text-gray-400',
         )}>
           #{rank}
         </div>

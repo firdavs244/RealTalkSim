@@ -21,7 +21,7 @@ export function LevelProgressCard({ stats, isLoading }: LevelProgressCardProps):
         <div className="flex-1 min-w-0">
           <ProgressBar
             value={stats.xp_progress_percent}
-            color="bg-indigo-600"
+            color="bg-gradient-to-r from-accent-violet to-accent-blue"
             animated
           />
           <p className="text-xs text-gray-500 mt-1.5">

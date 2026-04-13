@@ -39,7 +39,7 @@ export function LevelUpOverlay({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.5, opacity: 0 }}
             transition={{ type: 'spring', damping: 15 }}
-            className="bg-white rounded-2xl p-8 text-center shadow-2xl max-w-sm mx-4"
+            className="glass border border-white/[0.08] rounded-2xl p-8 text-center shadow-2xl max-w-sm mx-4"
           >
             {/* Animated stars background */}
             <div className="relative mb-4">
@@ -59,7 +59,7 @@ export function LevelUpOverlay({
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="text-2xl font-bold text-gray-900 mb-1"
+              className="text-2xl font-bold text-gray-100 mb-1"
             >
               Level Up!
             </motion.h2>
@@ -68,7 +68,7 @@ export function LevelUpOverlay({
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
-              <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+              <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-accent-violet to-accent-blue">
                 {newLevel}
               </span>
             </motion.div>
@@ -76,9 +76,9 @@ export function LevelUpOverlay({
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-sm text-gray-500 mt-2"
+              className="text-sm text-gray-400 mt-2"
             >
-              Keep up the great work! 🎉
+              Keep up the great work!
             </motion.p>
           </motion.div>
         </motion.div>

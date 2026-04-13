@@ -8,19 +8,19 @@ export function WelcomeSection(): React.ReactElement {
   const streak = user?.streak_days ?? 0;
 
   return (
-    <div className="mb-6">
-      <h2 className="text-2xl font-semibold text-gray-900 tracking-tight">
-        {getTimeOfDayGreeting()}, {firstName}!
+    <div className="mb-8">
+      <h2 className="text-3xl font-bold text-gray-100 tracking-tight">
+        {getTimeOfDayGreeting()}, <span className="text-gradient">{firstName}</span>!
       </h2>
       {streak > 0 ? (
-        <div className="flex items-center gap-1.5 mt-1">
-          <Flame className="w-4 h-4 text-amber-500" />
-          <span className="text-sm text-gray-500">
+        <div className="flex items-center gap-1.5 mt-2">
+          <Flame className="w-4 h-4 text-amber-400" />
+          <span className="text-sm text-gray-400">
             {streak} day streak — keep it going!
           </span>
         </div>
       ) : (
-        <p className="text-sm text-gray-500 mt-1">Start your streak today — practice now!</p>
+        <p className="text-sm text-gray-500 mt-2">Start your streak today — practice now!</p>
       )}
     </div>
   );

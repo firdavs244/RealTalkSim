@@ -24,7 +24,7 @@ export function ProgressBar({
     <div className={cn('w-full', className)}>
       <div
         className={cn(
-          'w-full rounded-full bg-gray-100 overflow-hidden',
+          'w-full rounded-full bg-white/[0.06] overflow-hidden',
           size === 'sm' ? 'h-2' : 'h-3',
         )}
       >

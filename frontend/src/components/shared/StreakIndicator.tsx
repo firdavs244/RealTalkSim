@@ -16,8 +16,8 @@ export function StreakIndicator({ currentStreak, className }: StreakIndicatorPro
   return (
     <div className={cn('flex items-center gap-2', className)}>
       <div className="flex items-center gap-1">
-        <Flame className={cn('h-4 w-4', currentStreak > 0 ? 'text-orange-500' : 'text-gray-400')} />
-        <span className="text-sm font-medium text-gray-700">{currentStreak}</span>
+        <Flame className={cn('h-4 w-4', currentStreak > 0 ? 'text-amber-400' : 'text-gray-500')} />
+        <span className="text-sm font-medium text-gray-300">{currentStreak}</span>
       </div>
       <div className="flex gap-0.5">
         {DAYS.map((day, i) => {
@@ -28,10 +28,10 @@ export function StreakIndicator({ currentStreak, className }: StreakIndicatorPro
               className={cn(
                 'w-5 h-5 rounded-sm flex items-center justify-center text-[10px] font-medium',
                 isActive
-                  ? 'bg-orange-500 text-white'
+                  ? 'bg-amber-500 text-white'
                   : i <= dayIndex
-                    ? 'bg-gray-200 text-gray-500'
-                    : 'bg-gray-100 text-gray-400'
+                    ? 'bg-white/[0.08] text-gray-500'
+                    : 'bg-white/[0.04] text-gray-600'
               )}
             >
               {day}

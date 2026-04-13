@@ -31,17 +31,17 @@ export function EnvironmentPicker({ isLoading }: EnvironmentPickerProps): React.
   return (
     <div className="mb-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">Practice Scenarios</h3>
-        <div className="flex gap-1">
+        <h3 className="text-lg font-semibold text-gray-100">Practice Scenarios</h3>
+        <div className="flex gap-1.5">
           {CEFR_LEVELS.map((level) => (
             <button
               key={level}
               onClick={() => setDifficulty(level)}
               className={cn(
-                'px-3 py-1 text-xs font-medium rounded-full transition-colors',
+                'px-3 py-1 text-xs font-medium rounded-full transition-all duration-200',
                 difficulty === level
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200',
+                  ? 'bg-accent-violet text-white shadow-glow-sm'
+                  : 'bg-white/[0.06] text-gray-400 hover:bg-white/[0.1] hover:text-gray-200',
               )}
             >
               {level}

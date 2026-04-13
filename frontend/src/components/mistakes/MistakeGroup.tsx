@@ -26,10 +26,10 @@ export function MistakeGroup({ type, mistakes, onResolve, resolvingId }: Mistake
     <div>
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between py-2 px-1 text-left hover:bg-gray-50 rounded-lg transition-colors"
+        className="w-full flex items-center justify-between py-2 px-1 text-left hover:bg-white/[0.04] rounded-xl transition-colors"
       >
         <div className="flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-gray-900">
+          <h3 className="text-sm font-semibold text-gray-200">
             {TYPE_LABELS[type] ?? type}
           </h3>
           <span className="text-xs text-gray-500">

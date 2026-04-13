@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, AlertCircle } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -43,7 +43,7 @@ export function LoginForm(): React.ReactElement {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-lg bg-red-50 text-red-700 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           {error}
         </div>
@@ -75,6 +75,13 @@ export function LoginForm(): React.ReactElement {
       <Button type="submit" fullWidth isLoading={isLoading}>
         Sign in
       </Button>
+
+      <p className="text-center text-sm text-gray-400">
+        Don&apos;t have an account?{' '}
+        <Link to={ROUTES.REGISTER} className="text-accent-violet hover:text-accent-violet/80 font-medium transition-colors">
+          Register
+        </Link>
+      </p>
     </form>
   );
 }

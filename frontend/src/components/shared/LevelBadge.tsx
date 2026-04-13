@@ -1,16 +1,16 @@
 import { cn } from '@/utils/cn';
 
 const colorByLevel: Record<string, string> = {
-  '1': 'bg-indigo-100 text-indigo-700 border-indigo-200',
-  '2': 'bg-indigo-100 text-indigo-700 border-indigo-200',
-  '3': 'bg-indigo-100 text-indigo-700 border-indigo-200',
-  '4': 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  '5': 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  '6': 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  '7': 'bg-amber-100 text-amber-700 border-amber-200',
-  '8': 'bg-amber-100 text-amber-700 border-amber-200',
-  '9': 'bg-amber-100 text-amber-700 border-amber-200',
-  '10': 'bg-gradient-to-br from-amber-200 to-yellow-100 text-amber-800 border-amber-300',
+  '1': 'bg-accent-violet/15 text-accent-violet border-accent-violet/20',
+  '2': 'bg-accent-violet/15 text-accent-violet border-accent-violet/20',
+  '3': 'bg-accent-violet/15 text-accent-violet border-accent-violet/20',
+  '4': 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
+  '5': 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
+  '6': 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
+  '7': 'bg-amber-500/15 text-amber-400 border-amber-500/20',
+  '8': 'bg-amber-500/15 text-amber-400 border-amber-500/20',
+  '9': 'bg-amber-500/15 text-amber-400 border-amber-500/20',
+  '10': 'bg-gradient-to-br from-amber-500/25 to-yellow-500/15 text-amber-300 border-amber-400/30',
 };
 
 const sizeMap = {

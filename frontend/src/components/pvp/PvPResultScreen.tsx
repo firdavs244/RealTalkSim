@@ -35,18 +35,18 @@ export function PvPResultScreen({
         className={cn(
           'w-24 h-24 rounded-full flex items-center justify-center',
           isDraw
-            ? 'bg-gray-100'
+            ? 'bg-white/[0.06]'
             : isWinner
-              ? 'bg-yellow-100'
-              : 'bg-gray-100',
+              ? 'bg-amber-500/15'
+              : 'bg-white/[0.06]',
         )}
       >
         {isDraw ? (
           <Medal className="w-12 h-12 text-gray-500" />
         ) : isWinner ? (
-          <Trophy className="w-12 h-12 text-yellow-500" />
+          <Trophy className="w-12 h-12 text-amber-400" />
         ) : (
-          <Medal className="w-12 h-12 text-gray-400" />
+          <Medal className="w-12 h-12 text-gray-500" />
         )}
       </div>
 
@@ -56,10 +56,10 @@ export function PvPResultScreen({
           className={cn(
             'text-2xl font-bold mb-2',
             isDraw
-              ? 'text-gray-700'
+              ? 'text-gray-300'
               : isWinner
-                ? 'text-yellow-600'
-                : 'text-gray-700',
+                ? 'text-amber-400'
+                : 'text-gray-300',
           )}
         >
           {isDraw ? "It's a Draw!" : isWinner ? 'Victory!' : 'Defeat'}
@@ -74,15 +74,15 @@ export function PvPResultScreen({
       </div>
 
       {/* Score Summary */}
-      <div className="flex items-center gap-6 bg-white rounded-xl border border-gray-200 px-6 py-4">
+      <div className="flex items-center gap-6 glass px-6 py-4">
         <div className="text-center">
           <p className="text-xs text-gray-500 mb-1">{player1Name}</p>
-          <p className="text-3xl font-bold text-indigo-600">{player1Score}</p>
+          <p className="text-3xl font-bold text-accent-violet">{player1Score}</p>
         </div>
-        <div className="text-gray-300 text-lg font-bold">vs</div>
+        <div className="text-gray-500 text-lg font-bold">vs</div>
         <div className="text-center">
           <p className="text-xs text-gray-500 mb-1">{player2Name}</p>
-          <p className="text-3xl font-bold text-indigo-600">{player2Score}</p>
+          <p className="text-3xl font-bold text-accent-violet">{player2Score}</p>
         </div>
       </div>
 

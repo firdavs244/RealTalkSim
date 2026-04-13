@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { Card } from '@/components/ui/Card';
+import { TrendingUp, Minus, TrendingDown, Bot, type LucideIcon } from 'lucide-react';
 import { useReportStore } from '@/stores/report.store';
 
-const TREND_ICONS: Record<string, { icon: string; color: string; label: string }> = {
-  improving: { icon: '📈', color: 'text-green-600', label: 'Improving' },
-  stable: { icon: '➖', color: 'text-gray-500', label: 'Stable' },
-  declining: { icon: '📉', color: 'text-red-500', label: 'Declining' },
+const TREND_ICONS: Record<string, { Icon: LucideIcon; color: string; label: string }> = {
+  improving: { Icon: TrendingUp, color: 'text-emerald-400', label: 'Improving' },
+  stable: { Icon: Minus, color: 'text-gray-400', label: 'Stable' },
+  declining: { Icon: TrendingDown, color: 'text-rose-400', label: 'Declining' },
 };
 
 export function WeeklyReportPage(): React.ReactElement {
@@ -28,8 +29,8 @@ export function WeeklyReportPage(): React.ReactElement {
     return (
       <PageContainer title="Weekly Report">
         <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-gray-200 rounded w-1/3" />
-          <div className="h-40 bg-gray-200 rounded" />
+          <div className="h-8 bg-white/[0.06] rounded w-1/3" />
+          <div className="h-40 bg-white/[0.06] rounded" />
         </div>
       </PageContainer>
     );
@@ -55,13 +56,13 @@ export function WeeklyReportPage(): React.ReactElement {
     );
   }
 
-  const trend = TREND_ICONS[latestReport.score_trend] ?? TREND_ICONS['stable'];
+  const trend = TREND_ICONS[latestReport.score_trend] ?? TREND_ICONS['stable']!;
 
   return (
     <PageContainer title="Weekly Report">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Weekly Report</h1>
-        <p className="text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-gray-100">Weekly Report</h1>
+        <p className="text-sm text-gray-400">
           {latestReport.week_start} — {latestReport.week_end}
         </p>
       </div>
@@ -70,35 +71,35 @@ export function WeeklyReportPage(): React.ReactElement {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
         <Card>
           <p className="text-xs text-gray-500 uppercase tracking-wide">Avg Score</p>
-          <p className="text-2xl font-bold text-gray-900">{latestReport.average_score}</p>
-          <p className={`text-xs ${trend!.color}`}>{trend!.icon} {trend!.label}</p>
+          <p className="text-2xl font-bold text-gray-100">{latestReport.average_score}</p>
+          <p className={`text-xs ${trend.color} flex items-center gap-1`}><trend.Icon className="w-3.5 h-3.5" /> {trend.label}</p>
         </Card>
         <Card>
           <p className="text-xs text-gray-500 uppercase tracking-wide">Conversations</p>
-          <p className="text-2xl font-bold text-gray-900">{latestReport.total_conversations}</p>
+          <p className="text-2xl font-bold text-gray-100">{latestReport.total_conversations}</p>
         </Card>
         <Card>
           <p className="text-xs text-gray-500 uppercase tracking-wide">XP Earned</p>
-          <p className="text-2xl font-bold text-gray-900">{latestReport.total_xp_earned}</p>
+          <p className="text-2xl font-bold text-gray-100">{latestReport.total_xp_earned}</p>
         </Card>
         <Card>
           <p className="text-xs text-gray-500 uppercase tracking-wide">New Words</p>
-          <p className="text-2xl font-bold text-gray-900">{latestReport.new_words_learned}</p>
+          <p className="text-2xl font-bold text-gray-100">{latestReport.new_words_learned}</p>
         </Card>
       </div>
 
       {/* Score details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <Card>
-          <h3 className="text-sm font-semibold text-gray-700 mb-3">Score Breakdown</h3>
+          <h3 className="text-sm font-semibold text-gray-300 mb-3">Score Breakdown</h3>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-500">Best Score</span>
-              <span className="font-medium text-green-600">{latestReport.best_score}</span>
+              <span className="font-medium text-emerald-400">{latestReport.best_score}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Worst Score</span>
-              <span className="font-medium text-red-500">{latestReport.worst_score}</span>
+              <span className="font-medium text-rose-400">{latestReport.worst_score}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Streak Days</span>
@@ -112,13 +113,13 @@ export function WeeklyReportPage(): React.ReactElement {
         </Card>
 
         <Card>
-          <h3 className="text-sm font-semibold text-gray-700 mb-3">Focus Areas</h3>
+          <h3 className="text-sm font-semibold text-gray-300 mb-3">Focus Areas</h3>
           {latestReport.strong_areas.length > 0 && (
             <div className="mb-3">
-              <p className="text-xs text-green-600 font-medium mb-1">Strengths</p>
+              <p className="text-xs text-emerald-400 font-medium mb-1">Strengths</p>
               <div className="flex flex-wrap gap-1">
                 {latestReport.strong_areas.map((area) => (
-                  <span key={area} className="px-2 py-0.5 bg-green-50 text-green-700 rounded text-xs">
+                  <span key={area} className="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded text-xs">
                     {area}
                   </span>
                 ))}
@@ -127,10 +128,10 @@ export function WeeklyReportPage(): React.ReactElement {
           )}
           {latestReport.weak_areas.length > 0 && (
             <div>
-              <p className="text-xs text-red-500 font-medium mb-1">Needs Work</p>
+              <p className="text-xs text-rose-400 font-medium mb-1">Needs Work</p>
               <div className="flex flex-wrap gap-1">
                 {latestReport.weak_areas.map((area) => (
-                  <span key={area} className="px-2 py-0.5 bg-red-50 text-red-700 rounded text-xs">
+                  <span key={area} className="px-2 py-0.5 bg-rose-500/10 text-rose-400 rounded text-xs">
                     {area}
                   </span>
                 ))}
@@ -143,11 +144,11 @@ export function WeeklyReportPage(): React.ReactElement {
       {/* Top mistakes */}
       {latestReport.top_mistakes && latestReport.top_mistakes.length > 0 && (
         <Card className="mb-6">
-          <h3 className="text-sm font-semibold text-gray-700 mb-3">Top Mistakes</h3>
+          <h3 className="text-sm font-semibold text-gray-300 mb-3">Top Mistakes</h3>
           <div className="space-y-1">
             {latestReport.top_mistakes.map((mistake, i) => (
               <div key={i} className="flex items-center justify-between text-sm">
-                <span className="text-gray-700">{mistake.type}</span>
+                <span className="text-gray-300">{mistake.type}</span>
                 <span className="text-gray-400 text-xs">{mistake.count}×</span>
               </div>
             ))}
@@ -157,12 +158,12 @@ export function WeeklyReportPage(): React.ReactElement {
 
       {/* AI Coach */}
       {latestReport.ai_coach_advice && (
-        <Card className="mb-6 border-indigo-200 bg-indigo-50/50">
+        <Card className="mb-6 border-accent-violet/20 bg-accent-violet/5">
           <div className="flex items-start gap-3">
-            <span className="text-2xl">🤖</span>
+            <Bot className="w-6 h-6 text-accent-violet flex-shrink-0" />
             <div>
-              <h3 className="text-sm font-semibold text-indigo-900 mb-2">AI Coach Advice</h3>
-              <p className="text-sm text-indigo-800 whitespace-pre-line">{latestReport.ai_coach_advice}</p>
+              <h3 className="text-sm font-semibold text-gray-200 mb-2">AI Coach Advice</h3>
+              <p className="text-sm text-gray-300 whitespace-pre-line">{latestReport.ai_coach_advice}</p>
             </div>
           </div>
         </Card>
@@ -171,16 +172,16 @@ export function WeeklyReportPage(): React.ReactElement {
       {/* History */}
       {history.length > 0 && (
         <Card>
-          <h3 className="text-sm font-semibold text-gray-700 mb-3">Previous Weeks</h3>
+          <h3 className="text-sm font-semibold text-gray-300 mb-3">Previous Weeks</h3>
           <div className="space-y-2">
             {history.map((week) => {
               const weekTrend = TREND_ICONS[week.score_trend] ?? TREND_ICONS['stable'];
               return (
-                <div key={week.id} className="flex items-center justify-between text-sm py-1.5 border-b border-gray-100 last:border-0">
+                <div key={week.id} className="flex items-center justify-between text-sm py-1.5 border-b border-white/[0.04] last:border-0">
                   <span className="text-gray-500">{week.week_start}</span>
                   <div className="flex items-center gap-3">
-                    <span className="text-gray-700 font-medium">Avg {week.average_score}</span>
-                    <span className={`text-xs ${weekTrend!.color}`}>{weekTrend!.icon}</span>
+                    <span className="text-gray-300 font-medium">Avg {week.average_score}</span>
+                    {weekTrend && <weekTrend.Icon className={`w-3.5 h-3.5 ${weekTrend.color}`} />}
                     <span className="text-xs text-gray-400">{week.total_conversations} conv</span>
                   </div>
                 </div>

@@ -25,7 +25,7 @@ export function MobileNav(): React.ReactElement {
     <>
       {showMore && (
         <div className="fixed inset-0 z-40" onClick={() => setShowMore(false)}>
-          <div className="absolute bottom-16 left-0 right-0 bg-white border-t border-gray-200 shadow-lg p-4 space-y-1 animate-slide-up">
+          <div className="absolute bottom-16 left-0 right-0 bg-surface-100/95 backdrop-blur-2xl border-t border-white/[0.06] shadow-xl p-4 space-y-1 animate-slide-up">
             {moreItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -34,7 +34,7 @@ export function MobileNav(): React.ReactElement {
                 className={({ isActive }) =>
                   cn(
                     'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors',
-                    isActive ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-gray-600',
+                    isActive ? 'bg-accent-violet/15 text-accent-violet font-medium' : 'text-gray-400',
                   )
                 }
               >
@@ -44,7 +44,7 @@ export function MobileNav(): React.ReactElement {
             ))}
             <button
               onClick={() => { setShowMore(false); logout(); }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-600 hover:bg-gray-50 w-full"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:text-rose-400 hover:bg-white/[0.04] w-full transition-colors"
             >
               <LogOut className="w-5 h-5" />
               Log out
@@ -53,7 +53,7 @@ export function MobileNav(): React.ReactElement {
         </div>
       )}
 
-      <nav className="fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-200 flex items-center justify-around z-50 md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 h-16 bg-surface-100/90 backdrop-blur-2xl border-t border-white/[0.06] flex items-center justify-around z-50 md:hidden">
         {tabs.map((tab) => (
           <NavLink
             key={tab.to}
@@ -62,7 +62,7 @@ export function MobileNav(): React.ReactElement {
             className={({ isActive }) =>
               cn(
                 'flex flex-col items-center gap-1 px-3 py-1',
-                isActive ? 'text-indigo-600' : 'text-gray-400',
+                isActive ? 'text-accent-violet' : 'text-gray-500',
               )
             }
           >
@@ -74,7 +74,7 @@ export function MobileNav(): React.ReactElement {
           onClick={() => setShowMore(!showMore)}
           className={cn(
             'flex flex-col items-center gap-1 px-3 py-1',
-            showMore ? 'text-indigo-600' : 'text-gray-400',
+            showMore ? 'text-accent-violet' : 'text-gray-500',
           )}
         >
           <MoreHorizontal className="w-5 h-5" />

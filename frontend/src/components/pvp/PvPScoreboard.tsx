@@ -31,13 +31,13 @@ export function PvPScoreboard({
   const isTied = player1Score === player2Score;
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+    <div className="glass p-4">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Swords className="w-5 h-5 text-indigo-600" />
-          <span className="text-sm font-semibold text-gray-900">PvP Battle</span>
+          <Swords className="w-5 h-5 text-accent-violet" />
+          <span className="text-sm font-semibold text-gray-200">PvP Battle</span>
         </div>
-        <div className="flex items-center gap-1.5 text-sm text-gray-500">
+        <div className="flex items-center gap-1.5 text-sm text-gray-400">
           <Clock className="w-4 h-4" />
           <span>
             Turn {Math.min(currentTurn, maxTurns)}/{maxTurns}
@@ -49,15 +49,15 @@ export function PvPScoreboard({
         {/* Player 1 */}
         <div
           className={cn(
-            'flex-1 rounded-lg p-3 text-center',
-            yourPlayer === 'player1' ? 'bg-indigo-50 border border-indigo-200' : 'bg-gray-50',
+            'flex-1 rounded-xl p-3 text-center',
+            yourPlayer === 'player1' ? 'bg-accent-violet/10 border border-accent-violet/20' : 'bg-white/[0.04]',
           )}
         >
           <p className="text-xs text-gray-500 mb-1">{player1Role}</p>
-          <p className="text-sm font-medium text-gray-900 truncate">{player1Name}</p>
-          <p className="text-xl md:text-2xl font-bold text-indigo-600 mt-1">{player1Score}</p>
+          <p className="text-sm font-medium text-gray-200 truncate">{player1Name}</p>
+          <p className="text-xl md:text-2xl font-bold text-accent-violet mt-1">{player1Score}</p>
           {yourPlayer === 'player1' && (
-            <span className="text-[10px] font-medium text-indigo-600 uppercase">You</span>
+            <span className="text-[10px] font-medium text-accent-violet uppercase">You</span>
           )}
         </div>
 
@@ -67,10 +67,10 @@ export function PvPScoreboard({
             className={cn(
               'w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold',
               isTied
-                ? 'bg-gray-100 text-gray-600'
+                ? 'bg-white/[0.06] text-gray-400'
                 : isWinning
-                  ? 'bg-green-100 text-green-700'
-                  : 'bg-red-100 text-red-700',
+                  ? 'bg-emerald-500/15 text-emerald-400'
+                  : 'bg-rose-500/15 text-rose-400',
             )}
           >
             VS
@@ -80,15 +80,15 @@ export function PvPScoreboard({
         {/* Player 2 */}
         <div
           className={cn(
-            'flex-1 rounded-lg p-3 text-center',
-            yourPlayer === 'player2' ? 'bg-indigo-50 border border-indigo-200' : 'bg-gray-50',
+            'flex-1 rounded-xl p-3 text-center',
+            yourPlayer === 'player2' ? 'bg-accent-violet/10 border border-accent-violet/20' : 'bg-white/[0.04]',
           )}
         >
           <p className="text-xs text-gray-500 mb-1">{player2Role ?? 'Waiting...'}</p>
-          <p className="text-sm font-medium text-gray-900 truncate">{player2Name}</p>
-          <p className="text-xl md:text-2xl font-bold text-indigo-600 mt-1">{player2Score}</p>
+          <p className="text-sm font-medium text-gray-200 truncate">{player2Name}</p>
+          <p className="text-xl md:text-2xl font-bold text-accent-violet mt-1">{player2Score}</p>
           {yourPlayer === 'player2' && (
-            <span className="text-[10px] font-medium text-indigo-600 uppercase">You</span>
+            <span className="text-[10px] font-medium text-accent-violet uppercase">You</span>
           )}
         </div>
       </div>

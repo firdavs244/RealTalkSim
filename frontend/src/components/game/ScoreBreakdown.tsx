@@ -22,10 +22,10 @@ export function ScoreBreakdown({
 
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-medium text-gray-700">Score Breakdown</h3>
+      <h3 className="text-sm font-medium text-gray-300">Score Breakdown</h3>
       {rows.map((row) => (
         <div key={row.label} className="flex items-center gap-3">
-          <span className="text-xs text-gray-600 w-24">{row.label}</span>
+          <span className="text-xs text-gray-400 w-24">{row.label}</span>
           <div className="flex-1">
             <ProgressBar
               value={(row.score / 100) * 100}

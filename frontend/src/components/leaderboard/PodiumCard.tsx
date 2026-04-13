@@ -11,9 +11,9 @@ interface PodiumCardProps {
 }
 
 const POSITION_CONFIG = {
-  1: { height: 'h-32', bg: 'bg-yellow-50 border-yellow-300', crown: 'text-yellow-500', ring: 'ring-yellow-400' },
-  2: { height: 'h-24', bg: 'bg-gray-50 border-gray-300', crown: 'text-gray-400', ring: 'ring-gray-300' },
-  3: { height: 'h-20', bg: 'bg-orange-50 border-orange-300', crown: 'text-orange-400', ring: 'ring-orange-300' },
+  1: { height: 'h-32', bg: 'bg-amber-500/10 border-amber-400/30', crown: 'text-amber-400', ring: 'ring-amber-400/60' },
+  2: { height: 'h-24', bg: 'bg-white/[0.04] border-white/[0.08]', crown: 'text-gray-400', ring: 'ring-gray-400/40' },
+  3: { height: 'h-20', bg: 'bg-orange-500/10 border-orange-400/30', crown: 'text-orange-400', ring: 'ring-orange-400/40' },
 } as const;
 
 export function PodiumCard({ entry, position }: PodiumCardProps): React.ReactElement {
@@ -31,13 +31,13 @@ export function PodiumCard({ entry, position }: PodiumCardProps): React.ReactEle
           className={cn('ring-2', config.ring)}
         />
       </div>
-      <p className="text-sm font-semibold text-gray-900 text-center truncate max-w-[100px]">
+      <p className="text-sm font-semibold text-gray-200 text-center truncate max-w-[100px]">
         {entry.full_name}
       </p>
       <LevelBadge level={entry.level} className="mt-1" />
       <XPDisplay xp={entry.xp_earned} className="mt-1" />
       <div className={cn('w-20 rounded-t-lg border-t border-x mt-2 flex items-end justify-center', config.height, config.bg)}>
-        <span className="text-2xl font-bold text-gray-700 pb-2">#{position}</span>
+        <span className="text-2xl font-bold text-gray-300 pb-2">#{position}</span>
       </div>
     </div>
   );

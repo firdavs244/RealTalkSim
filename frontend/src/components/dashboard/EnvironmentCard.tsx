@@ -33,18 +33,18 @@ export function EnvironmentCard({
     <Card hover={!locked} onClick={locked ? undefined : handleClick}>
       <div className={cn('flex items-start gap-3', locked && 'opacity-50')}>
         <div className={cn(
-          'w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0',
-          locked ? 'bg-gray-100' : 'bg-indigo-50',
+          'w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0',
+          locked ? 'bg-white/[0.04]' : 'bg-accent-violet/15',
         )}>
           {locked ? (
-            <Lock className="w-5 h-5 text-gray-400" />
+            <Lock className="w-5 h-5 text-gray-500" />
           ) : (
-            <EnvironmentIcon environment={id} className="text-indigo-600" />
+            <EnvironmentIcon environment={id} className="text-accent-violet" />
           )}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="text-base font-medium text-gray-900">{name}</span>
+            <span className="text-base font-medium text-gray-200">{name}</span>
             {locked && <Badge variant="warning" size="sm">Premium</Badge>}
           </div>
           <p className="text-sm text-gray-500 truncate">{description}</p>

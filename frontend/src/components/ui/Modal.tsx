@@ -54,7 +54,7 @@ export function Modal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/50"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
@@ -63,17 +63,17 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             className={cn(
-              'relative w-full bg-white rounded-xl shadow-lg p-6',
+              'relative w-full glass border border-white/[0.08] shadow-2xl p-6',
               sizeMap[size],
             )}
           >
             {(title || showClose) && (
               <div className="flex items-center justify-between mb-4">
-                {title && <h2 className="text-lg font-semibold text-gray-900">{title}</h2>}
+                {title && <h2 className="text-lg font-semibold text-gray-100">{title}</h2>}
                 {showClose && (
                   <button
                     onClick={onClose}
-                    className="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                    className="p-1 rounded-xl text-gray-500 hover:text-gray-300 hover:bg-white/[0.06] transition-all duration-200"
                   >
                     <X className="w-5 h-5" />
                   </button>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowLeft, Check, Globe, Target, Zap } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Globe, Target, Zap, Plane, Briefcase, BookOpen, MessageSquare, PenLine, Gamepad2, Bot, Swords, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/utils/cn';
 import { CEFR_LEVELS, LEVEL_DESCRIPTIONS } from '@/constants/levels';
@@ -23,13 +23,13 @@ export function markOnboardingComplete(): void {
   }
 }
 
-const GOALS = [
-  { id: 'travel', label: 'Travel', icon: '✈️' },
-  { id: 'work', label: 'Work & Career', icon: '💼' },
-  { id: 'study', label: 'Study Abroad', icon: '📚' },
-  { id: 'social', label: 'Social Skills', icon: '💬' },
-  { id: 'exam', label: 'Exam Prep', icon: '📝' },
-  { id: 'fun', label: 'Just for Fun', icon: '🎮' },
+const GOALS: Array<{ id: string; label: string; Icon: LucideIcon }> = [
+  { id: 'travel', label: 'Travel', Icon: Plane },
+  { id: 'work', label: 'Work & Career', Icon: Briefcase },
+  { id: 'study', label: 'Study Abroad', Icon: BookOpen },
+  { id: 'social', label: 'Social Skills', Icon: MessageSquare },
+  { id: 'exam', label: 'Exam Prep', Icon: PenLine },
+  { id: 'fun', label: 'Just for Fun', Icon: Gamepad2 },
 ];
 
 interface OnboardingWizardProps {
@@ -60,27 +60,27 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
       subtitle: 'Practice English in real-world conversations',
       content: (
         <div className="text-center space-y-6">
-          <div className="w-20 h-20 mx-auto rounded-2xl bg-indigo-100 flex items-center justify-center">
-            <Globe className="w-10 h-10 text-indigo-600" />
+          <div className="w-20 h-20 mx-auto rounded-2xl bg-accent-violet/15 flex items-center justify-center">
+            <Globe className="w-10 h-10 text-accent-violet" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
-              Hi{user?.full_name ? `, ${user.full_name.split(' ')[0]}` : ''}! 👋
+            <h2 className="text-2xl font-bold text-gray-100 mb-2">
+              Hi{user?.full_name ? `, ${user.full_name.split(' ')[0]}` : ''}!
             </h2>
-            <p className="text-gray-500 max-w-sm mx-auto">
+            <p className="text-gray-400 max-w-sm mx-auto">
               RealTalk helps you practice English through realistic conversations
               in everyday scenarios like offices, airports, and restaurants.
             </p>
           </div>
           <div className="grid grid-cols-3 gap-3 max-w-xs mx-auto">
-            {[
-              { icon: '🎯', text: 'Real scenarios' },
-              { icon: '🤖', text: 'AI feedback' },
-              { icon: '⚔️', text: 'PvP battles' },
-            ].map((item) => (
+            {([
+              { Icon: Target, text: 'Real scenarios' },
+              { Icon: Bot, text: 'AI feedback' },
+              { Icon: Swords, text: 'PvP battles' },
+            ] as const).map((item) => (
               <div key={item.text} className="text-center">
-                <span className="text-2xl">{item.icon}</span>
-                <p className="text-xs text-gray-600 mt-1">{item.text}</p>
+                <item.Icon className="w-6 h-6 text-accent-violet mx-auto" />
+                <p className="text-xs text-gray-400 mt-1">{item.text}</p>
               </div>
             ))}
           </div>
@@ -94,8 +94,8 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
       subtitle: 'Choose the level that best matches your skills',
       content: (
         <div className="space-y-3 max-w-sm mx-auto">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-100 flex items-center justify-center">
-            <Target className="w-8 h-8 text-indigo-600" />
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent-violet/15 flex items-center justify-center">
+            <Target className="w-8 h-8 text-accent-violet" />
           </div>
           {CEFR_LEVELS.map((level) => (
             <button
@@ -104,18 +104,18 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
               className={cn(
                 'w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 text-left transition-all',
                 selectedLevel === level
-                  ? 'border-indigo-500 bg-indigo-50'
-                  : 'border-gray-200 hover:border-gray-300',
+                  ? 'border-accent-violet bg-accent-violet/10'
+                  : 'border-white/[0.06] hover:border-white/[0.1]',
               )}
             >
               <div>
-                <span className="text-sm font-semibold text-gray-900">{level}</span>
+                <span className="text-sm font-semibold text-gray-200">{level}</span>
                 <p className="text-xs text-gray-500 mt-0.5">
                   {LEVEL_DESCRIPTIONS[level as keyof typeof LEVEL_DESCRIPTIONS]}
                 </p>
               </div>
               {selectedLevel === level && (
-                <div className="w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center flex-shrink-0">
+                <div className="w-6 h-6 rounded-full bg-accent-violet flex items-center justify-center flex-shrink-0">
                   <Check className="w-3.5 h-3.5 text-white" />
                 </div>
               )}
@@ -131,8 +131,8 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
       subtitle: 'What do you want to achieve?',
       content: (
         <div className="space-y-4 max-w-sm mx-auto">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-100 flex items-center justify-center">
-            <Zap className="w-8 h-8 text-indigo-600" />
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent-violet/15 flex items-center justify-center">
+            <Zap className="w-8 h-8 text-accent-violet" />
           </div>
           <div className="grid grid-cols-2 gap-2">
             {GOALS.map((goal) => (
@@ -142,12 +142,12 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
                 className={cn(
                   'flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 text-left transition-all',
                   selectedGoals.includes(goal.id)
-                    ? 'border-indigo-500 bg-indigo-50'
-                    : 'border-gray-200 hover:border-gray-300',
+                    ? 'border-accent-violet bg-accent-violet/10'
+                    : 'border-white/[0.06] hover:border-white/[0.1]',
                 )}
               >
-                <span className="text-lg">{goal.icon}</span>
-                <span className="text-sm font-medium text-gray-700">{goal.label}</span>
+                <goal.Icon className="w-5 h-5 text-accent-violet flex-shrink-0" />
+                <span className="text-sm font-medium text-gray-300">{goal.label}</span>
               </button>
             ))}
           </div>
@@ -162,11 +162,11 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
   const isLast = step === steps.length - 1;
 
   return (
-    <div className="fixed inset-0 z-50 bg-white flex flex-col">
+    <div className="fixed inset-0 z-50 bg-surface flex flex-col">
       {/* Progress bar */}
-      <div className="h-1 bg-gray-100">
+      <div className="h-1 bg-white/[0.06]">
         <div
-          className="h-full bg-indigo-600 transition-all duration-300"
+          className="h-full bg-gradient-to-r from-accent-violet to-accent-blue transition-all duration-300"
           style={{ width: `${((step + 1) / steps.length) * 100}%` }}
         />
       </div>
@@ -178,7 +178,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
             key={idx}
             className={cn(
               'w-2 h-2 rounded-full transition-colors',
-              idx === step ? 'bg-indigo-600' : idx < step ? 'bg-indigo-300' : 'bg-gray-200',
+              idx === step ? 'bg-accent-violet' : idx < step ? 'bg-accent-violet/40' : 'bg-white/[0.1]',
             )}
           />
         ))}
@@ -192,7 +192,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps): React.R
       </div>
 
       {/* Footer */}
-      <div className="px-6 py-4 border-t border-gray-100">
+      <div className="px-6 py-4 border-t border-white/[0.06]">
         <div className="max-w-md mx-auto flex items-center justify-between">
           {step > 0 ? (
             <Button

@@ -24,7 +24,7 @@ export function DailyMissionCard({ missions, isLoading }: DailyMissionCardProps)
 
   return (
     <div className="mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Today&apos;s Missions</h3>
+      <h3 className="text-lg font-semibold text-gray-100 mb-4">Today&apos;s Missions</h3>
       <Card padding="sm">
         {missions.length > 0 ? (
           <div className="space-y-2">

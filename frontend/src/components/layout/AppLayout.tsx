@@ -18,19 +18,19 @@ export function AppLayout(): React.ReactElement {
   }, [isMobile, setMobile]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-surface">
       {/* Sidebar — hidden on mobile */}
       {!isMobile && <Sidebar />}
 
       {/* Main area */}
       <div
         className={cn(
-          'transition-all duration-200',
-          !isMobile && (collapsed ? 'ml-16' : 'ml-64'),
+          'transition-all duration-300 ease-out',
+          !isMobile && (collapsed ? 'ml-[72px]' : 'ml-[260px]'),
         )}
       >
         <Header />
-        <main className={cn('pb-4', isMobile && 'pb-20')}>
+        <main className={cn('pb-6', isMobile && 'pb-24')}>
           <Outlet />
         </main>
       </div>

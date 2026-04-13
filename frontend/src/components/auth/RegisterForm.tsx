@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, User, AlertCircle } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
@@ -82,7 +82,7 @@ export function RegisterForm(): React.ReactElement {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-lg bg-red-50 text-red-700 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           {error}
         </div>
@@ -124,7 +124,7 @@ export function RegisterForm(): React.ReactElement {
         />
         {password.length > 0 && (
           <div className="mt-2">
-            <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-1.5 w-full bg-white/[0.06] rounded-full overflow-hidden">
               <div
                 className={cn('h-full rounded-full transition-all duration-300', strengthColor)}
                 style={{ width: `${strength.percent}%` }}
@@ -151,6 +151,13 @@ export function RegisterForm(): React.ReactElement {
       <Button type="submit" fullWidth isLoading={isLoading}>
         Create account
       </Button>
+
+      <p className="text-center text-sm text-gray-400">
+        Already have an account?{' '}
+        <Link to={ROUTES.LOGIN} className="text-accent-violet hover:text-accent-violet/80 font-medium transition-colors">
+          Sign in
+        </Link>
+      </p>
     </form>
   );
 }

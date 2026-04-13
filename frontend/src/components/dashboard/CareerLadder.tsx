@@ -25,8 +25,8 @@ export function CareerLadder(): React.ReactElement {
     return (
       <Card>
         <div className="animate-pulse space-y-3">
-          <div className="h-5 bg-gray-200 rounded w-1/3" />
-          <div className="h-20 bg-gray-200 rounded" />
+          <div className="h-5 bg-white/[0.06] rounded w-1/3" />
+          <div className="h-20 bg-white/[0.06] rounded" />
         </div>
       </Card>
     );
@@ -36,16 +36,16 @@ export function CareerLadder(): React.ReactElement {
 
   return (
     <Card>
-      <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">
+      <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">
         Career Progression
       </h3>
 
       {progress.current_rank && (
-        <div className="flex items-center gap-3 mb-4 p-3 bg-indigo-50 rounded-lg">
+        <div className="flex items-center gap-3 mb-4 p-3 bg-accent-violet/10 border border-accent-violet/20 rounded-xl">
           <span className="text-2xl">{progress.current_rank.badge_icon}</span>
           <div>
-            <p className="font-semibold text-indigo-900">{progress.current_rank.name}</p>
-            <p className="text-xs text-indigo-600">
+            <p className="font-semibold text-gray-100">{progress.current_rank.name}</p>
+            <p className="text-xs text-accent-violet">
               {progress.successful_conversations} successful conversations
             </p>
           </div>
@@ -60,9 +60,9 @@ export function CareerLadder(): React.ReactElement {
               <span>Conversations</span>
               <span>{Math.min(progress.conversations_progress, 100).toFixed(0)}%</span>
             </div>
-            <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-2 bg-white/[0.06] rounded-full overflow-hidden">
               <div
-                className="h-full bg-indigo-500 rounded-full transition-all duration-500"
+                className="h-full bg-accent-violet rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(progress.conversations_progress, 100)}%` }}
               />
             </div>
@@ -72,9 +72,9 @@ export function CareerLadder(): React.ReactElement {
               <span>Avg Score</span>
               <span>{Math.min(progress.score_progress, 100).toFixed(0)}%</span>
             </div>
-            <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-2 bg-white/[0.06] rounded-full overflow-hidden">
               <div
-                className="h-full bg-green-500 rounded-full transition-all duration-500"
+                className="h-full bg-emerald-500 rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(progress.score_progress, 100)}%` }}
               />
             </div>
@@ -93,19 +93,19 @@ export function CareerLadder(): React.ReactElement {
           return (
             <div
               key={rank.id}
-              className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-xs transition-colors ${
+              className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs transition-all duration-200 ${
                 isActive
-                  ? 'bg-indigo-100 text-indigo-900 font-semibold'
+                  ? 'bg-accent-violet/15 border border-accent-violet/20 text-gray-100 font-semibold'
                   : isPast
-                  ? 'text-gray-500'
-                  : 'text-gray-300'
+                  ? 'text-gray-400'
+                  : 'text-gray-600'
               }`}
             >
               <span className="text-base">{rank.badge_icon}</span>
               <span className="flex-1">{rank.name}</span>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  isActive ? 'bg-indigo-500' : isPast ? RANK_COLORS[rank.level_order] || 'bg-gray-400' : 'bg-gray-200'
+                  isActive ? 'bg-accent-violet shadow-glow-sm' : isPast ? RANK_COLORS[rank.level_order] || 'bg-gray-500' : 'bg-white/[0.06]'
                 }`}
               />
             </div>

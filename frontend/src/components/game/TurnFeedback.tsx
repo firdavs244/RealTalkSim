@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/utils/cn';
+import { Flame } from 'lucide-react';
 import type { TurnResultResponse } from '@/types/conversation';
 
 interface TurnFeedbackProps {
@@ -50,7 +51,7 @@ export function TurnFeedback({
     }
   }, [isFinalTurn, onContinue]);
 
-  const scoreColor = turn.score >= 70 ? 'text-emerald-600' : turn.score >= 50 ? 'text-amber-600' : 'text-rose-600';
+  const scoreColor = turn.score >= 70 ? 'text-emerald-400' : turn.score >= 50 ? 'text-amber-400' : 'text-rose-400';
   const scoreLabel = turn.score >= 70 ? 'Great!' : turn.score >= 50 ? 'Good effort!' : 'Keep practicing!';
 
   const wordsUsed = turn.words_progress.filter((w) => w.used);
@@ -62,12 +63,12 @@ export function TurnFeedback({
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.2 }}
-      className="absolute inset-0 z-30 flex items-center justify-center bg-black/30"
+      className="absolute inset-0 z-30 flex items-center justify-center bg-black/50 backdrop-blur-sm"
     >
-      <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full mx-4">
+      <div className="bg-surface-100/80 backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-2xl p-6 max-w-sm w-full mx-4">
         <div className="text-center mb-4">
           <p className={cn('text-4xl font-bold', scoreColor)}>{displayScore}</p>
-          <p className="text-sm text-gray-500 mt-1">{scoreLabel}</p>
+          <p className="text-sm text-gray-400 mt-1">{scoreLabel}</p>
         </div>
 
         {turn.words_progress.length > 0 && (
@@ -83,14 +84,14 @@ export function TurnFeedback({
 
         <div className="flex flex-wrap gap-2 justify-center text-xs mb-3">
           {turn.combo_count > 0 && (
-            <span className="text-amber-600">🔥 +{turn.combo_count * 5} combo</span>
+            <span className="text-amber-400 flex items-center gap-1"><Flame className="w-3.5 h-3.5" /> +{turn.combo_count * 5} combo</span>
           )}
         </div>
 
-        <p className="text-center text-amber-500 font-semibold mb-3">+{turn.xp_earned} XP</p>
+        <p className="text-center text-amber-400 font-semibold mb-3">+{turn.xp_earned} XP</p>
 
         {npcMood !== 'neutral' && (
-          <p className="text-xs text-gray-500 italic text-center mb-3">
+          <p className="text-xs text-gray-400 italic text-center mb-3">
             {npcName} seems {npcMood}
           </p>
         )}

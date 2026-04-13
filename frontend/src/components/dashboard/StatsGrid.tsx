@@ -42,7 +42,7 @@ export function StatsGrid({ stats, vocabStats, isLoading }: StatsGridProps): Rea
         label="Conversations"
         value={stats.total_conversations}
         icon={MessageCircle}
-        iconColor="text-indigo-500"
+        iconColor="text-accent-violet"
         subtext={`${stats.conversations_today}/${stats.daily_limit} today`}
       />
       <StatCard

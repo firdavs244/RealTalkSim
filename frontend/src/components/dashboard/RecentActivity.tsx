@@ -22,10 +22,10 @@ export function RecentActivity({ conversations, isLoading }: RecentActivityProps
 
   return (
     <div className="mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+      <h3 className="text-lg font-semibold text-gray-100 mb-4">Recent Activity</h3>
       <Card>
         {conversations.length > 0 ? (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-white/[0.06]">
             {conversations.slice(0, 5).map((conv) => (
               <ActivityItem key={conv.session_id} item={conv} />
             ))}

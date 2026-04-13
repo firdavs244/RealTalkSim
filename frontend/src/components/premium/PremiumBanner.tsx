@@ -18,8 +18,8 @@ export function PremiumBanner({
         onClick={onUpgrade}
         className={cn(
           'w-full flex items-center justify-between px-4 py-2.5',
-          'bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg',
-          'hover:from-indigo-700 hover:to-purple-700 transition-all',
+          'bg-gradient-to-r from-accent-violet to-accent-blue rounded-lg',
+          'hover:shadow-glow-md transition-all',
           className,
         )}
       >
@@ -35,7 +35,7 @@ export function PremiumBanner({
   return (
     <div
       className={cn(
-        'bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl p-5 shadow-sm',
+        'bg-gradient-to-r from-accent-violet to-accent-blue rounded-xl p-5 shadow-glow-sm',
         className,
       )}
     >
@@ -51,7 +51,7 @@ export function PremiumBanner({
         </div>
         <button
           onClick={onUpgrade}
-          className="flex-shrink-0 px-4 py-2 bg-white rounded-lg text-sm font-medium text-indigo-600 hover:bg-gray-50 transition-colors"
+          className="flex-shrink-0 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-sm font-medium text-white hover:bg-white/20 transition-colors"
         >
           Upgrade
         </button>

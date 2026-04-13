@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Lightbulb } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 interface HintPanelProps {
@@ -65,7 +66,7 @@ export function HintPanel({ hints, onReveal, currentLevel }: HintPanelProps): Re
         )}
         title={`Hints (${currentLevel}/3 used)`}
       >
-        💡
+        <Lightbulb className="w-4 h-4" />
       </button>
 
       <AnimatePresence>
@@ -78,8 +79,8 @@ export function HintPanel({ hints, onReveal, currentLevel }: HintPanelProps): Re
             className="absolute bottom-full mb-2 left-0 w-64 bg-gray-800 border border-gray-600 rounded-lg p-3 shadow-xl z-50"
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs text-amber-400 font-medium">
-                💡 {hintLabel} ({displayLevel}/3)
+              <span className="text-xs text-amber-400 font-medium flex items-center gap-1">
+                <Lightbulb className="w-3 h-3" /> {hintLabel} ({displayLevel}/3)
               </span>
               <span className="text-xs text-gray-500">-10 pts each</span>
             </div>

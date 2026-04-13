@@ -21,9 +21,9 @@ export function PremiumBenefitsModal({
 }: PremiumBenefitsModalProps): React.ReactElement {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
+      <div className="bg-surface-100/90 backdrop-blur-2xl border border-white/[0.08] rounded-2xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-6 text-center relative">
+        <div className="bg-gradient-to-r from-accent-violet to-accent-blue px-6 py-6 text-center relative">
           <button
             onClick={onClose}
             className="absolute top-3 right-3 text-white/70 hover:text-white"
@@ -44,11 +44,11 @@ export function PremiumBenefitsModal({
           <div className="grid grid-cols-1 gap-3">
             {BENEFITS.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-4 h-4 text-indigo-600" />
+                <div className="w-8 h-8 rounded-xl bg-accent-violet/15 flex items-center justify-center flex-shrink-0">
+                  <Icon className="w-4 h-4 text-accent-violet" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{title}</p>
+                  <p className="text-sm font-medium text-gray-200">{title}</p>
                   <p className="text-xs text-gray-500">{desc}</p>
                 </div>
               </div>
@@ -62,7 +62,7 @@ export function PremiumBenefitsModal({
             </Button>
             <button
               onClick={onClose}
-              className="w-full text-center text-sm text-gray-500 hover:text-gray-700"
+              className="w-full text-center text-sm text-gray-500 hover:text-gray-300"
             >
               Not now
             </button>

@@ -3,10 +3,10 @@ import { cn } from '@/utils/cn';
 import { Spinner } from './Spinner';
 
 const variants = {
-  primary: 'bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500',
-  secondary: 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50',
-  ghost: 'bg-transparent text-gray-600 hover:bg-gray-100',
-  danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500',
+  primary: 'bg-gradient-to-r from-accent-violet to-accent-blue text-white hover:shadow-glow-md hover:brightness-110 focus-visible:ring-accent-violet/50',
+  secondary: 'bg-white/[0.06] border border-white/[0.1] text-gray-200 hover:bg-white/[0.1] hover:border-white/[0.15]',
+  ghost: 'bg-transparent text-gray-400 hover:text-gray-200 hover:bg-white/[0.06]',
+  danger: 'bg-rose-500/20 border border-rose-500/30 text-rose-400 hover:bg-rose-500/30 focus-visible:ring-rose-500/50',
 } as const;
 
 const sizes = {
@@ -45,9 +45,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-lg font-medium',
-          'transition-colors duration-150',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+          'inline-flex items-center justify-center gap-2 rounded-xl font-medium',
+          'transition-all duration-200',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
           'active:scale-[0.98]',
           'disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100',
           variants[variant],

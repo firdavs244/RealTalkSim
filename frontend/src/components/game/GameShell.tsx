@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
+import { AlertTriangle, RotateCcw, ArrowLeft } from 'lucide-react';
 import { useConversation } from '@/hooks/useConversation';
 import { PhaserGame } from '@/game/PhaserGame';
 import { EventBridge } from '@/game/EventBridge';
@@ -12,6 +13,8 @@ import { InteractionHint } from './InteractionHint';
 import { TurnFeedback } from './TurnFeedback';
 import { SessionSummary } from './SessionSummary';
 import { ExitConfirmDialog } from './ExitConfirmDialog';
+import { Button } from '@/components/ui/Button';
+import { Spinner } from '@/components/ui/Spinner';
 
 interface GameShellProps {
   environment: string;
@@ -148,6 +151,37 @@ export function GameShell({ environment, difficulty }: GameShellProps): React.Re
       />
 
       <div className="flex-1 relative overflow-hidden">
+        {gamePhase === 'idle' && conversation.isLoading && (
+          <div className="flex flex-col items-center justify-center h-full gap-3">
+            <Spinner size="lg" className="text-accent-violet" />
+            <p className="text-sm text-gray-400">Loading...</p>
+          </div>
+        )}
+
+        {gamePhase === 'idle' && !conversation.isLoading && conversation.error && (
+          <div className="flex flex-col items-center justify-center h-full gap-4 p-4">
+            <div className="bg-surface-100/60 backdrop-blur-xl border border-white/[0.06] rounded-2xl p-6 max-w-sm w-full text-center">
+              <div className="flex justify-center mb-4">
+                <div className="p-3 bg-rose-500/10 rounded-xl">
+                  <AlertTriangle className="h-8 w-8 text-rose-400" />
+                </div>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-100 mb-2">Failed to Start</h3>
+              <p className="text-sm text-gray-400 mb-5">{conversation.error}</p>
+              <div className="flex gap-2">
+                <Button variant="secondary" onClick={() => navigate(ROUTES.DASHBOARD)} fullWidth>
+                  <ArrowLeft className="w-4 h-4 mr-1.5" />
+                  Back
+                </Button>
+                <Button onClick={handleTryAgain} fullWidth>
+                  <RotateCcw className="w-4 h-4 mr-1.5" />
+                  Retry
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {gamePhase === 'briefing' && (
           <ScenarioBriefing
             conversation={conversation}

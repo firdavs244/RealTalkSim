@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/Button';
+import { Volume2 } from 'lucide-react';
 import { useSpeechSynthesis } from '@/hooks/useSpeechSynthesis';
 import { translate } from '@/services/translation.service';
 import { MoodIndicator } from './MoodIndicator';
@@ -70,32 +71,33 @@ export function NPCMessage({
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-sm font-semibold text-indigo-700">
+        <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center text-sm font-semibold text-indigo-300">
           {initials}
         </div>
-        <span className="text-sm font-medium text-gray-900">{npcName}</span>
+        <span className="text-sm font-medium text-gray-100">{npcName}</span>
         <MoodIndicator mood={mood} size="sm" />
       </div>
 
       <div
-        className="bg-gray-50 border border-gray-200 rounded-xl p-4 cursor-pointer"
+        className="bg-white/10 border border-white/10 rounded-xl p-4 cursor-pointer"
         onClick={isTyping ? skipTyping : undefined}
       >
-        <p className="text-sm text-gray-800 leading-relaxed">
+        <p className="text-sm text-gray-100 leading-relaxed">
           {displayedText}
-          {isTyping && <span className="inline-block w-1 h-4 bg-indigo-500 animate-pulse ml-0.5" />}
+          {isTyping && <span className="inline-block w-1 h-4 bg-indigo-400 animate-pulse ml-0.5" />}
         </p>
       </div>
 
       <div className="flex gap-2 mt-2">
-        <Button variant="ghost" size="sm" onClick={handleListen} disabled={isSpeaking || isTyping}>
-          {isSpeaking ? '🔊 Speaking...' : '🔊 Listen'}
+        <Button variant="ghost" size="sm" onClick={handleListen} disabled={isSpeaking || isTyping} className="text-gray-300 hover:text-white hover:bg-white/10">
+          <Volume2 className="w-3.5 h-3.5 mr-1" />{isSpeaking ? 'Speaking...' : 'Listen'}
         </Button>
         <Button
           variant="ghost"
           size="sm"
           onClick={() => void handleTranslate()}
           disabled={isTranslating || isTyping}
+          className="text-gray-300 hover:text-white hover:bg-white/10"
         >
           {isTranslating ? '🇺🇿 Translating...' : '🇺🇿 Translate'}
         </Button>

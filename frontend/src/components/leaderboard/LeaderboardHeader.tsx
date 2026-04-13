@@ -9,12 +9,12 @@ export function LeaderboardHeader({ totalPlayers }: LeaderboardHeaderProps): Rea
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <div className="p-2 bg-yellow-100 rounded-lg">
-          <Trophy className="h-6 w-6 text-yellow-600" />
+        <div className="p-2 bg-amber-500/15 rounded-xl">
+          <Trophy className="h-6 w-6 text-amber-400" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">Global Leaderboard</h2>
-          <p className="text-sm text-gray-500 flex items-center gap-1">
+          <h2 className="text-lg font-semibold text-gray-100">Global Leaderboard</h2>
+          <p className="text-sm text-gray-400 flex items-center gap-1">
             <TrendingUp className="h-3.5 w-3.5" />
             {totalPlayers} active players
           </p>
